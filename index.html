@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEVENFAM // EN ATTENDANT COUP D'ÉTAT — 77MELOWRLD!</title>
+  <style>
+    :root {
+      --bg: #030504;
+      --panel: #060a07;
+      --green: #5cff72;
+      --green-soft: rgba(92, 255, 114, 0.75);
+      --green-dim: rgba(92, 255, 114, 0.25);
+      --green-faint: rgba(92, 255, 114, 0.06);
+      --voltage: #d4ff3b;
+      --alert: #ff3b3b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--green);
+      font-family: "Courier New", Courier, monospace;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(92, 255, 114, 0.035) 0px,
+        rgba(92, 255, 114, 0.035) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 55%, rgba(0, 0, 0, 0.8) 100%);
+      pointer-events: none;
+      z-index: 9;
+    }
+
+    .fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .radar-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 480px;
+      height: 480px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid var(--green-dim);
+      opacity: 0.22;
+    }
+
+    .radar-ring::after {
+      content: "";
+      position: absolute;
+      inset: 70px;
+      border-radius: 50%;
+      border: 1px dashed var(--green-dim);
+    }
+
+    .radar-sweep {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 480px;
+      height: 480px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(92, 255, 114, 0.16), transparent 65deg);
+      animation: spinRadar 6s linear infinite;
+      opacity: 0.35;
+    }
+
+    @keyframes spinRadar {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .terminal {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 560px;
+      background: var(--panel);
+      border: 1px solid var(--green-dim);
+      box-shadow: 0 0 35px rgba(92, 255, 114, 0.1), inset 0 0 25px rgba(92, 255, 114, 0.04);
+      padding: 20px 18px;
+      transition: all 0.35s ease;
+    }
+
+    .terminal.mode-voltage {
+      --green: #d4ff3b;
+      --green-soft: rgba(212, 255, 59, 0.8);
+      --green-dim: rgba(212, 255, 59, 0.3);
+      --green-faint: rgba(212, 255, 59, 0.08);
+    }
+
+    .terminal.mode-alert {
+      --green: #ff3b3b;
+      --green-soft: rgba(255, 59, 59, 0.85);
+      --green-dim: rgba(255, 59, 59, 0.4);
+      --green-faint: rgba(255, 59, 59, 0.1);
+      box-shadow: 0 0 45px rgba(255, 59, 59, 0.22);
+    }
+
+    .terminal.shake-bass {
+      animation: bassShake 1s infinite;
+    }
+
+    @keyframes bassShake {
+      0%, 92%, 100% { transform: translate(0, 0); }
+      94% { transform: translate(-2px, 1px); }
+      96% { transform: translate(2px, -1px); }
+      98% { transform: translate(-1px, -1px); }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .rec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: blink 1s infinite;
+    }
+
+    .terminal.mode-rec .dot {
+      background: #ff3b3b;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
+
+    .sound-btn {
+      background: transparent;
+      border: 1px solid var(--green-dim);
+      color: var(--green);
+      font-family: inherit;
+      font-size: 11px;
+      padding: 4px 10px;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+
+    .sound-btn:hover, .sound-btn.active {
+      background: var(--green);
+      color: var(--bg);
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .stars-row {
+      font-size: 10px;
+      letter-spacing: 3px;
+      opacity: 0.7;
+    }
+
+    .brand-camo {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 6px;
+      margin: 2px 0;
+      background: linear-gradient(125deg, #6b7d56 0%, #3d4a30 35%, #8fa376 60%, #4b593c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 8px rgba(92, 255, 114, 0.25));
+      animation: glitchLogo 6s infinite;
+    }
+
+    @keyframes glitchLogo {
+      0%, 95%, 100% { transform: skew(0deg); }
+      96% { transform: skew(-6deg); }
+      97% { transform: skew(5deg); }
+      98% { transform: skew(-2deg); }
+    }
+
+    .subtitle {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      margin-top: 6px;
+      opacity: 0.85;
+    }
+
+    .chrono-panel {
+      border-top: 1px dashed var(--green-dim);
+      border-bottom: 1px dashed var(--green-dim);
+      padding: 14px 8px;
+      text-align: center;
+      margin-bottom: 14px;
+      background: var(--green-faint);
+    }
+
+    .chrono-status {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    .chrono-digits {
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px var(--green-dim);
+    }
+
+    .voltage-meter {
+      display: none;
+      margin-top: 6px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+
+    .terminal.mode-voltage .voltage-meter {
+      display: block;
+    }
+
+    .daily-panel {
+      border: 1px solid var(--green-dim);
+      background: rgba(0, 0, 0, 0.45);
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    .daily-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      color: var(--green);
+    }
+
+    .daily-msg {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #e4ffe8;
+    }
+
+    .riddle-box {
+      margin-top: 10px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .riddle-input {
+      flex: 1;
+      background: #020403;
+      border: 1px solid var(--green-dim);
+      color: var(--green);
+      font-family: inherit;
+      font-size: 12px;
+      padding: 6px 8px;
+      outline: none;
+      text-transform: uppercase;
+    }
+
+    .riddle-btn {
+      background: var(--green);
+      color: var(--bg);
+      border: none;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 0 12px;
+      cursor: pointer;
+    }
+
+    .riddle-feedback {
+      margin-top: 6px;
+      font-size: 11px;
+      min-height: 15px;
+    }
+
+    .tracklist-title {
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .tracks {
+      list-style: none;
+      font-size: 13px;
+      line-height: 1.8;
+      border-bottom: 1px solid var(--green);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tracks li {
+      padding: 1px 6px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .tracks li.locked {
+      opacity: 0.45;
+      letter-spacing: 1px;
+      font-size: 12px;
+    }
+
+    .tracks li.unlocked-anim {
+      animation: revealFlash 0.8s ease;
+    }
+
+    @keyframes revealFlash {
+      0% { background: var(--green); color: var(--bg); }
+      100% { background: transparent; color: var(--green); }
+    }
+
+    .tracks li.active {
+      background: var(--green);
+      color: var(--bg);
+      font-weight: bold;
+    }
+
+    .dossier-screen {
+      font-size: 11.5px;
+      line-height: 1.45;
+      padding: 8px 10px;
+      background: var(--green-faint);
+      border-left: 2px solid var(--green);
+      margin-bottom: 12px;
+      min-height: 44px;
+    }
+
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      margin-bottom: 14px;
+    }
+
+    .key-group {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .key-btn {
+      background: transparent;
+      border: 1px solid var(--green-dim);
+      color: var(--green);
+      font-family: inherit;
+      font-size: 11px;
+      padding: 3px 9px;
+      cursor: pointer;
+    }
+
+    .key-btn:active, .key-btn:hover {
+      background: var(--green);
+      color: var(--bg);
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--green-dim);
+      opacity: 0.85;
+    }
+
+    @media (max-width: 420px) {
+      .brand-camo { font-size: 26px; letter-spacing: 4px; }
+      .chrono-digits { font-size: 20px; }
+      .tracks { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="fx-layer">
+    <div class="radar-ring"></div>
+    <div class="radar-sweep"></div>
+  </div>
+
+  <main class="terminal" id="terminal">
+    <div class="top-bar">
+      <span class="rec-badge"><span class="dot"></span><span id="top-code">SIGNAL // 77MELOWRLD!</span></span>
+      <button class="sound-btn" id="sound-toggle" type="button">PLAY ►</button>
+    </div>
+
+    <header class="hero">
+      <div class="stars-row">★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★</div>
+      <div class="brand-camo">SEVENFAM</div>
+      <div class="stars-row">★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★</div>
+      <div class="subtitle">EN ATTENDANT COUP D'ÉTAT — 77MELOWRLD!</div>
+    </header>
+
+    <section class="chrono-panel">
+      <div class="chrono-status" id="chrono-status">INITIALISATION DU SIGNAL...</div>
+      <div class="chrono-digits" id="chrono-digits">--J : --H : --M : --S</div>
+      <div class="voltage-meter" id="voltage-meter">SURTENSION DÉTECTÉE : 3500 VOLTS</div>
+    </section>
+
+    <section class="daily-panel">
+      <div class="daily-header">
+        <span id="daily-tag">DOSSIER DU JOUR</span>
+        <span id="daily-clock">MAJ 19H00</span>
+      </div>
+      <p class="daily-msg" id="daily-msg">Chargement de la transmission...</p>
+
+      <div class="riddle-box" id="riddle-box">
+        <input type="text" class="riddle-input" id="riddle-input" placeholder="Entre un mot-clé ou indice..." maxlength="24" />
+        <button class="riddle-btn" id="riddle-btn" type="button">DÉCRYPTER</button>
+      </div>
+      <div class="riddle-feedback" id="riddle-feedback"></div>
+    </section>
+
+    <div class="tracklist-title">------ TRACKLIST ------</div>
+    <ul class="tracks" id="tracklist"></ul>
+
+    <div class="dossier-screen" id="dossier-screen">
+      Sélectionne un titre débloqué pour lire le dossier.
+    </div>
+
+    <div class="controls-row">
+      <div class="key-group">
+        <span>SELECT :</span>
+        <button class="key-btn" id="btn-up" type="button">▲</button>
+        <button class="key-btn" id="btn-down" type="button">▼</button>
+      </div>
+      <div class="key-group">
+        <span>SET :</span>
+        <button class="key-btn" id="btn-action" type="button">► KEY</button>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>COMMANDO INVISIBLE</span>
+      <span>TRELLIS // **/12/2026</span>
+    </footer>
+  </main>
+
+  <script>
+    const START_CHRONO = new Date("2026-12-06T00:00:00").getTime();
+    const END_CHRONO = new Date("2026-12-18T23:59:59").getTime();
+    const FEAT_CLUE_1 = new Date("2026-12-11T19:00:00").getTime();
+    const FEAT_CLUE_2 = new Date("2026-12-14T19:00:00").getTime();
+    const FEAT_REVEAL = new Date("2026-12-16T19:00:00").getTime();
+
+    let forceUnlockAll = false;
+
+    const TRACKS_DATA = [
+      {
+        id: "t1",
+        unlockAt: "2026-12-07T19:00:00",
+        lockedLabel: "[ PISTE 01 // DÉBLOCAGE 07/12 - 19H ]",
+        getTitle: () => "WARLORD",
+        info: "01 // WARLORD : L'ouverture des hostilités. Aucun prisonnier."
+      },
+      {
+        id: "t2",
+        unlockAt: "2026-12-08T19:00:00",
+        lockedLabel: "[ PISTE 02 // DÉBLOCAGE 08/12 - 19H ]",
+        getTitle: () => "KAARIS2016",
+        info: "02 // KAARIS2016 : Énergie sombre et impact lourd. Retour aux sources."
+      },
+      {
+        id: "t3",
+        unlockAt: "2026-12-09T19:00:00",
+        lockedLabel: "[ PISTE 03 // DÉBLOCAGE 09/12 - 19H ]",
+        getTitle: () => "TDN",
+        info: "03 // TDN : Code interne classifié. Cherche la signification."
+      },
+      {
+        id: "t4",
+        unlockAt: "2026-12-10T19:00:00",
+        lockedLabel: "[ PISTE 04 // DÉBLOCAGE 10/12 - 19H ]",
+        getTitle: (now) => {
+          if (forceUnlockAll || now >= FEAT_REVEAL) return "3500VOLTS D'ENJAILEMENT (FT. LOWEEN & KELIANETLF)";
+          if (now >= FEAT_CLUE_2) return "3500VOLTS D'ENJAILEMENT (FT. L*W**N & K*L****T*F)";
+          if (now >= FEAT_CLUE_1) return "3500VOLTS D'ENJAILEMENT (FT. L***** & K*********)";
+          return "3500VOLTS D'ENJAILEMENT (FT. *** & ***)";
+        },
+        getInfo: (now) => {
+          if (forceUnlockAll || now >= FEAT_REVEAL) return "04 // 3500VOLTS D'ENJAILEMENT : Connexion officielle avec LOWEEN & KELIANETLF.";
+          if (now >= FEAT_CLUE_2) return "04 // 3500VOLTS D'ENJAILEMENT : Décryptage partiel... Révélation le 16/12 à 19h.";
+          if (now >= FEAT_CLUE_1) return "04 // 3500VOLTS D'ENJAILEMENT : Premières lettres détectées (L***** & K*********).";
+          return "04 // 3500VOLTS D'ENJAILEMENT : Haute tension. Deux invités dans l'ombre.";
+        }
+      },
+      {
+        id: "t5",
+        unlockAt: "2026-12-13T19:00:00",
+        lockedLabel: "[ PISTE 05 // DÉBLOCAGE 13/12 - 19H ]",
+        getTitle: () => "SEXY",
+        info: "05 // SEXY : Fréquence nocturne. Changement d'atmosphère."
+      },
+      {
+        id: "t6",
+        unlockAt: "2026-12-15T19:00:00",
+        lockedLabel: "[ PISTE 06 // DÉBLOCAGE 15/12 - 19H ]",
+        getTitle: () => "JOGABONITO",
+        info: "06 // JOGABONITO : Technique pure et contrôle total du terrain."
+      },
+      {
+        id: "t7",
+        unlockAt: "2026-12-15T19:00:00",
+        lockedLabel: "[ PISTE 07 // DÉBLOCAGE 15/12 - 19H ]",
+        getTitle: () => "VIE D'ARTISTE",
+        info: "07 // VIE D'ARTISTE : Entre ombre et lumière. Le prix de l'ambition."
+      },
+      {
+        id: "t8",
+        unlockAt: "2026-12-17T19:00:00",
+        lockedLabel: "[ PISTE 08 // DÉBLOCAGE 17/12 - 19H ]",
+        getTitle: () => "OUTRO (ÇA DJA)",
+        info: "08 // OUTRO (ÇA DJA) : Dernier signal avant le Coup d'État."
+      }
+    ];
+
+    const SCHEDULE = [
+      {
+        from: "2026-12-02T00:00:00",
+        tag: "02 DÉC // SIGNAL DÉTECTÉ",
+        msg: "La tracklist est encore sous scellés et se dévoilera progressivement. Appuie sur PLAY ► pour lancer la fréquence sinistre.",
+        mode: ""
+      },
+      {
+        from: "2026-12-03T19:00:00",
+        tag: "03 DÉC // BROUILLAGE",
+        msg: "Ils ne sont pas prêts pour le treillis. Les dossiers s'ouvriront un par un au fil des jours.",
+        mode: ""
+      },
+      {
+        from: "2026-12-04T19:00:00",
+        tag: "04 DÉC // FRÉQUENCE RADIO",
+        msg: "Active le son (PLAY ► en haut à droite) pour entrer dans l'ambiance sombre du projet.",
+        mode: ""
+      },
+      {
+        from: "2026-12-05T19:00:00",
+        tag: "05 DÉC // VEILLE DU LANCEMENT",
+        msg: "Dernières heures avant l'ouverture du compteur officiel à minuit. Demain, le chrono tourne jusqu'au 18 décembre.",
+        mode: ""
+      },
+      {
+        from: "2026-12-06T00:00:00",
+        tag: "06 DÉC // CHRONO ACTIVÉ",
+        msg: "Le compte à rebours est lancé jusqu'au 18 décembre à 23h59. Chaque étape débloque de nouveaux éléments.",
+        mode: ""
+      },
+      {
+        from: "2026-12-07T19:00:00",
+        tag: "07 DÉC // DOSSIER 01 : WARLORD",
+        msg: "Première piste dévoilée sur la tracklist : WARLORD. L'assaut commence.",
+        mode: ""
+      },
+      {
+        from: "2026-12-08T19:00:00",
+        tag: "08 DÉC // DOSSIER 02 : KAARIS2016",
+        msg: "KAARIS2016 apparaît sur le terminal. Impact lourd et énergie brute.",
+        mode: "shake-bass"
+      },
+      {
+        from: "2026-12-09T19:00:00",
+        tag: "09 DÉC // DOSSIER 03 : TDN",
+        msg: "Trois lettres : T - D - N. Le code est verrouillé. Sauras-tu trouver ce que cachent ces initiales ?",
+        mode: ""
+      },
+      {
+        from: "2026-12-10T19:00:00",
+        tag: "10 DÉC // DOSSIER 04 : 3500 VOLTS",
+        msg: "Surtension sur le réseau : 3500VOLTS D'ENJAILEMENT. Deux alliés accompagnent 77melowrld! sur ce titre...",
+        mode: "mode-voltage"
+      },
+      {
+        from: "2026-12-11T19:00:00",
+        tag: "11 DÉC // INDICE FEATURINGS (1/2)",
+        msg: "Première brèche dans le système : les initiales des deux invités apparaissent sur la tracklist (L***** & K*********).",
+        mode: ""
+      },
+      {
+        from: "2026-12-12T19:00:00",
+        tag: "12 DÉC // IDENTITÉ TREILLIS",
+        msg: "SEVENFAM, camouflage militaire, étoiles alignées. L'esthétique du Commando Invisible prend le contrôle.",
+        mode: ""
+      },
+      {
+        from: "2026-12-13T19:00:00",
+        tag: "13 DÉC // DOSSIER 05 : SEXY",
+        msg: "SEXY s'ajoute à la tracklist. Baisse de luminosité, montée de tension.",
+        mode: ""
+      },
+      {
+        from: "2026-12-14T19:00:00",
+        tag: "14 DÉC // INDICE FEATURINGS (2/2)",
+        msg: "Nouveau décryptage : L*W**N & K*L****T*F. Plus que 48h avant la révélation officielle des noms.",
+        mode: ""
+      },
+      {
+        from: "2026-12-15T19:00:00",
+        tag: "15 DÉC // DOSSIER 06 & 07",
+        msg: "JOGABONITO et VIE D'ARTISTE sont révélés. Les caméras tournent en continu.",
+        mode: "mode-rec"
+      },
+      {
+        from: "2026-12-16T19:00:00",
+        tag: "16 DÉC // ACCÈS AUTORISÉ",
+        msg: "IDENTITÉS CONFIRMÉES : LOWEEN & KELIANETLF rejoignent 77melowrld! sur 3500VOLTS D'ENJAILEMENT.",
+        mode: "mode-voltage"
+      },
+      {
+        from: "2026-12-17T19:00:00",
+        tag: "17 DÉC // DOSSIER 08 : OUTRO (ÇA DJA)",
+        msg: "Dernière piste dévoilée : OUTRO (ÇA DJA). Demain à 23h59, l'attente prend fin.",
+        mode: ""
+      },
+      {
+        from: "2026-12-18T00:00:00",
+        tag: "18 DÉC // ALERTE COUP D'ÉTAT",
+        msg: "JOUR J. Le terminal passe en alerte rouge. Rendez-vous à 23h59 pour le basculement.",
+        mode: "mode-alert shake-bass"
+      },
+      {
+        from: "2026-12-18T23:59:59",
+        tag: "OPÉRATION RÉUSSIE",
+        msg: "77MELOWRLD! — EN ATTENDANT COUP D'ÉTAT EST DISPONIBLE. MISSION ACCOMPLIE.",
+        mode: ""
+      }
+    ];
+
+    const terminal = document.getElementById("terminal");
+    const topCode = document.getElementById("top-code");
+    const chronoStatus = document.getElementById("chrono-status");
+    const chronoDigits = document.getElementById("chrono-digits");
+    const dailyTag = document.getElementById("daily-tag");
+    const dailyMsg = document.getElementById("daily-msg");
+    const tracklistEl = document.getElementById("tracklist");
+    const dossierScreen = document.getElementById("dossier-screen");
+    const riddleInput = document.getElementById("riddle-input");
+    const riddleFeedback = document.getElementById("riddle-feedback");
+    const soundToggle = document.getElementById("sound-toggle");
+
+    let currentTrack = 0;
+    let previouslyUnlockedIds = new Set();
+    let soundPlaying = false;
+    let audioCtx = null;
+    let droneNodes = [];
+
+    function startSinisterMusic() {
+      if (soundPlaying) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+
+        const masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        masterGain.gain.exponentialRampToValueAtTime(0.11, audioCtx.currentTime + 1.5);
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(220, audioCtx.currentTime);
+
+        const osc1 = audioCtx.createOscillator();
+        osc1.type = "sawtooth";
+        osc1.frequency.setValueAtTime(55, audioCtx.currentTime);
+
+        const osc2 = audioCtx.createOscillator();
+        osc2.type = "triangle";
+        osc2.frequency.setValueAtTime(77.78, audioCtx.currentTime);
+
+        const lfo = audioCtx.createOscillator();
+        lfo.type = "sine";
+        lfo.frequency.setValueAtTime(0.14, audioCtx.currentTime);
+        const lfoGain = audioCtx.createGain();
+        lfoGain.gain.setValueAtTime(110, audioCtx.currentTime);
+
+        lfo.connect(lfoGain);
+        lfoGain.connect(filter.frequency);
+
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+
+        osc1.start();
+        osc2.start();
+        lfo.start();
+
+        droneNodes = [osc1, osc2, lfo, masterGain];
+        soundPlaying = true;
+        soundToggle.textContent = "MUTE ■";
+        soundToggle.classList.add("active");
+      } catch (e) {}
+    }
+
+    function stopSinisterMusic() {
+      if (!soundPlaying) return;
+      try {
+        droneNodes.forEach((node) => {
+          if (node.stop) node.stop();
+          if (node.disconnect) node.disconnect();
+        });
+      } catch (e) {}
+      droneNodes = [];
+      soundPlaying = false;
+      soundToggle.textContent = "PLAY ►";
+      soundToggle.classList.remove("active");
+    }
+
+    soundToggle.addEventListener("click", () => {
+      if (soundPlaying) {
+        stopSinisterMusic();
+      } else {
+        startSinisterMusic();
+      }
+    });
+
+    function playClickTick(freq = 560) {
+      if (!soundPlaying || !audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "square";
+        osc.frequency.value = freq;
+        gain.gain.value = 0.025;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.045);
+      } catch (e) {}
+    }
+
+    function renderTracklist(now) {
+      const fragment = document.createDocumentFragment();
+
+      TRACKS_DATA.forEach((track, idx) => {
+        const isUnlocked = forceUnlockAll || now >= new Date(track.unlockAt).getTime();
+
+        const li = document.createElement("li");
+        if (isUnlocked) {
+          li.textContent = track.getTitle(now);
+          const infoText = track.getInfo ? track.getInfo(now) : track.info;
+          li.dataset.info = infoText;
+          if (!previouslyUnlockedIds.has(track.id)) {
+            previouslyUnlockedIds.add(track.id);
+            li.classList.add("unlocked-anim");
+          }
+          if (idx === currentTrack) {
+            li.classList.add("active");
+            dossierScreen.textContent = infoText;
+          }
+          li.addEventListener("click", () => selectTrack(idx));
+        } else {
+          li.textContent = track.lockedLabel;
+          li.classList.add("locked");
+          li.dataset.info = `PISTE VERROUILLÉE : Déblocage prévu le ${new Date(track.unlockAt).toLocaleDateString("fr-FR")} à 19h00.`;
+          if (idx === currentTrack) {
+            li.classList.add("active");
+            dossierScreen.textContent = li.dataset.info;
+          }
+          li.addEventListener("click", () => selectTrack(idx));
+        }
+        fragment.appendChild(li);
+      });
+
+      tracklistEl.innerHTML = "";
+      tracklistEl.appendChild(fragment);
+    }
+
+    function selectTrack(index) {
+      currentTrack = (index + TRACKS_DATA.length) % TRACKS_DATA.length;
+      playClickTick(560);
+      renderTracklist(Date.now());
+    }
+
+    document.getElementById("btn-up").addEventListener("click", () => selectTrack(currentTrack - 1));
+    document.getElementById("btn-down").addEventListener("click", () => selectTrack(currentTrack + 1));
+    document.getElementById("btn-action").addEventListener("click", () => {
+      playClickTick(840);
+      dossierScreen.style.borderLeftWidth = "5px";
+      setTimeout(() => { dossierScreen.style.borderLeftWidth = "2px"; }, 220);
+    });
+
+    document.getElementById("riddle-btn").addEventListener("click", () => {
+      const val = riddleInput.value.trim().toUpperCase();
+      playClickTick(720);
+
+      if (!val) {
+        riddleFeedback.textContent = "Saisis un code ou un nom d'artiste.";
+        return;
+      }
+
+      if (val === "COUPDETAT77") {
+        forceUnlockAll = true;
+        riddleFeedback.textContent = "ACCÈS TOTAL DÉVERROUILLÉ : TOUTE LA TRACKLIST ET LES FEATS SONT VISIBLES.";
+        updateState();
+      } else if (val === "LOWEEN" || val === "KELIANETLF") {
+        riddleFeedback.textContent = `SIGNAL RECONNU : ${val} FAIT PARTIE DE L'OPÉRATION.`;
+      } else if (val === "SEVENFAM" || val === "TREILLIS" || val === "77MELOWRLD") {
+        riddleFeedback.textContent = "ACCÈS COMMANDO INVISIBLE VALIDÉ. RENDEZ-VOUS LE 18/12.";
+      } else if (val === "TDN") {
+        riddleFeedback.textContent = "DOSSIER TDN : INDICE ENREGISTRÉ. SUITE À LA SORTIE.";
+      } else {
+        riddleFeedback.textContent = "CODE NON RECONNU — CONTINUE DE CHERCHER.";
+      }
+
+      riddleInput.value = "";
+    });
+
+    function formatTime(ms) {
+      const total = Math.max(0, Math.floor(ms / 1000));
+      const d = Math.floor(total / 86400);
+      const h = Math.floor((total % 86400) / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const s = total % 60;
+      return `${String(d).padStart(2, "0")}J : ${String(h).padStart(2, "0")}H : ${String(m).padStart(2, "0")}M : ${String(s).padStart(2, "0")}S`;
+    }
+
+    function updateState() {
+      const now = Date.now();
+
+      let activeStep = SCHEDULE[0];
+      for (const step of SCHEDULE) {
+        if (now >= new Date(step.from).getTime()) {
+          activeStep = step;
+        }
+      }
+
+      dailyTag.textContent = activeStep.tag;
+      dailyMsg.textContent = activeStep.msg;
+      terminal.className = "terminal" + (activeStep.mode ? " " + activeStep.mode : "");
+      topCode.textContent = activeStep.mode.includes("mode-rec") ? "REC ● // 77MELOWRLD!" : "SIGNAL // 77MELOWRLD!";
+
+      renderTracklist(now);
+
+      if (now < START_CHRONO) {
+        chronoStatus.textContent = "DÉMARRAGE DU COMPTE À REBOURS LE 06/12 À 00H00";
+        chronoDigits.textContent = formatTime(START_CHRONO - now);
+      } else if (now <= END_CHRONO) {
+        chronoStatus.textContent = now >= new Date("2026-12-18T00:00:00").getTime()
+          ? "ALERTE FINALE — ÉCHÉANCE 18/12 À 23H59"
+          : "COMPTE À REBOURS — JUSQU'AU 18/12 À 23H59";
+        chronoDigits.textContent = formatTime(END_CHRONO - now);
+      } else {
+        chronoStatus.textContent = "COUP D'ÉTAT EN LIGNE — 77MELOWRLD!";
+        chronoDigits.textContent = "00J : 00H : 00M : 00S";
+      }
+    }
+
+    updateState();
+    setInterval(updateState, 1000);
+  </script>
+</body>
+</html>
