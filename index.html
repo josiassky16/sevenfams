@@ -474,10 +474,73 @@
         <button class="key-btn" id="btn-down" type="button">▼</button>
       </div>
       <div class="key-group">
-        <span>SET :</span>
+        <span>EXTRAIT :</span>
         <button class="key-btn" id="btn-action" type="button">► KEY</button>
       </div>
     </div>
+
+    <!-- BLOC QUIZ ALÉATOIRE 77MELOWRLD! -->
+    <section class="daily-panel" id="quiz-panel">
+      <div class="daily-header">
+        <span>QUIZ // TEST DE CONNAISSANCE</span>
+        <span id="quiz-score">SCORE : 0/0</span>
+      </div>
+
+      <div id="quiz-intro">
+        <p class="daily-msg">
+          50 questions sur l'univers musical de 77melowrld! Tirage aléatoire à chaque session.
+        </p>
+        <div class="riddle-box">
+          <button class="riddle-btn" id="quiz-start-btn" type="button" style="width:100%; height:32px;">
+            LANCER UNE SÉRIE ALÉATOIRE
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-play" style="display:none;">
+        <div class="daily-msg" id="quiz-progress" style="font-size:11px; opacity:0.8; margin-bottom:4px;"></div>
+        <p class="daily-msg" id="quiz-question" style="font-weight:bold; margin-bottom:8px;"></p>
+        <div id="quiz-options" style="display:flex; flex-direction:column; gap:6px;"></div>
+        <div class="riddle-feedback" id="quiz-feedback"></div>
+        <div class="riddle-box" id="quiz-next-wrap" style="display:none;">
+          <button class="riddle-btn" id="quiz-next-btn" type="button" style="width:100%; height:30px;">
+            QUESTION SUIVANTE ►
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-end" style="display:none;">
+        <p class="daily-msg" id="quiz-final-text"></p>
+        <div class="riddle-box">
+          <button class="riddle-btn" id="quiz-restart-btn" type="button" style="width:100%; height:30px;">
+            NOUVEAU TIRAGE ALÉATOIRE ↻
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOC PRÉ-SAUVEGARDE -->
+    <section class="daily-panel" id="presave-panel">
+      <div class="daily-header">
+        <span>PRÉ-SAUVEGARDE // EN ATTENDANT COUP D'ÉTAT</span>
+        <span id="presave-status">EN ATTENTE</span>
+      </div>
+      <p class="daily-msg" id="presave-desc">
+        Prépare ton accès anticipé pour la sortie officielle. Le lien de pré-sauvegarde sera activé ici dès qu'il est prêt.
+      </p>
+      <div class="riddle-box">
+        <a
+          id="presave-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="riddle-btn"
+          style="display:flex; align-items:center; justify-content:center; width:100%; height:32px; text-decoration:none; opacity:0.65; pointer-events:none;"
+        >
+          PRÉ-SAUVEGARDER LE PROJET ►
+        </a>
+      </div>
+    </section>
 
     <footer class="footer">
       <span>COMMANDO INVISIBLE</span>
@@ -500,21 +563,24 @@
         unlockAt: "2026-12-07T19:00:00",
         lockedLabel: "[ PISTE 01 // DÉBLOCAGE 07/12 - 19H ]",
         getTitle: () => "WARLORD",
-        info: "01 // WARLORD : L'ouverture des hostilités. Aucun prisonnier."
+        info: "01 // WARLORD : L'ouverture des hostilités. Les extraits audio seront ajoutés prochainement.",
+        preview: "extraits/01-warlord.mp3"
       },
       {
         id: "t2",
         unlockAt: "2026-12-08T19:00:00",
         lockedLabel: "[ PISTE 02 // DÉBLOCAGE 08/12 - 19H ]",
         getTitle: () => "KAARIS2016",
-        info: "02 // KAARIS2016 : Énergie sombre et impact lourd. Retour aux sources."
+        info: "02 // KAARIS2016 : Énergie sombre et impact lourd.",
+        preview: "extraits/02-kaaris2016.mp3"
       },
       {
         id: "t3",
         unlockAt: "2026-12-09T19:00:00",
         lockedLabel: "[ PISTE 03 // DÉBLOCAGE 09/12 - 19H ]",
         getTitle: () => "TDN",
-        info: "03 // TDN : Code interne classifié. Cherche la signification."
+        info: "03 // TDN : Code interne classifié.",
+        preview: "extraits/03-tdn.mp3"
       },
       {
         id: "t4",
@@ -527,39 +593,44 @@
           return "3500VOLTS D'ENJAILEMENT (FT. *** & ***)";
         },
         getInfo: (now) => {
-          if (forceUnlockAll || now >= FEAT_REVEAL) return "04 // 3500VOLTS D'ENJAILEMENT : Connexion officielle avec LOWEEN & KELIANETLF.";
+          if (forceUnlockAll || now >= FEAT_REVEAL) return "04 // 3500VOLTS D'ENJAILEMENT : LOWEEN & KELIANETLF.";
           if (now >= FEAT_CLUE_2) return "04 // 3500VOLTS D'ENJAILEMENT : Décryptage partiel... Révélation le 16/12 à 19h.";
           if (now >= FEAT_CLUE_1) return "04 // 3500VOLTS D'ENJAILEMENT : Premières lettres détectées (L***** & K*********).";
           return "04 // 3500VOLTS D'ENJAILEMENT : Haute tension. Deux invités dans l'ombre.";
-        }
+        },
+        preview: "extraits/04-3500volts.mp3"
       },
       {
         id: "t5",
         unlockAt: "2026-12-13T19:00:00",
         lockedLabel: "[ PISTE 05 // DÉBLOCAGE 13/12 - 19H ]",
         getTitle: () => "SEXY",
-        info: "05 // SEXY : Fréquence nocturne. Changement d'atmosphère."
+        info: "05 // SEXY : Fréquence nocturne.",
+        preview: "extraits/05-sexy.mp3"
       },
       {
         id: "t6",
         unlockAt: "2026-12-15T19:00:00",
         lockedLabel: "[ PISTE 06 // DÉBLOCAGE 15/12 - 19H ]",
         getTitle: () => "JOGABONITO",
-        info: "06 // JOGABONITO : Technique pure et contrôle total du terrain."
+        info: "06 // JOGABONITO : Technique pure et contrôle total.",
+        preview: "extraits/06-jogabonito.mp3"
       },
       {
         id: "t7",
         unlockAt: "2026-12-15T19:00:00",
         lockedLabel: "[ PISTE 07 // DÉBLOCAGE 15/12 - 19H ]",
         getTitle: () => "VIE D'ARTISTE",
-        info: "07 // VIE D'ARTISTE : Entre ombre et lumière. Le prix de l'ambition."
+        info: "07 // VIE D'ARTISTE : Entre ombre et lumière.",
+        preview: "extraits/07-vie-dartiste.mp3"
       },
       {
         id: "t8",
         unlockAt: "2026-12-17T19:00:00",
         lockedLabel: "[ PISTE 08 // DÉBLOCAGE 17/12 - 19H ]",
         getTitle: () => "OUTRO (ÇA DJA)",
-        info: "08 // OUTRO (ÇA DJA) : Dernier signal avant le Coup d'État."
+        info: "08 // OUTRO (ÇA DJA) : Dernier signal avant le Coup d'État.",
+        preview: "extraits/08-outro.mp3"
       }
     ];
 
@@ -567,7 +638,7 @@
       {
         from: "2026-12-02T00:00:00",
         tag: "02 DÉC // SIGNAL DÉTECTÉ",
-        msg: "La tracklist est encore sous scellés et se dévoilera progressivement. Appuie sur PLAY ► pour lancer la fréquence sinistre.",
+        msg: "La tracklist se dévoilera progressivement. Appuie sur PLAY ► pour lancer la fréquence sinistre.",
         mode: ""
       },
       {
@@ -691,6 +762,7 @@
     let soundPlaying = false;
     let audioCtx = null;
     let droneNodes = [];
+    let currentPreviewAudio = null;
 
     function startSinisterMusic() {
       if (soundPlaying) return;
@@ -757,8 +829,17 @@
       soundToggle.classList.remove("active");
     }
 
+    function stopPreviewAudio() {
+      if (currentPreviewAudio) {
+        currentPreviewAudio.pause();
+        currentPreviewAudio.currentTime = 0;
+        currentPreviewAudio = null;
+      }
+    }
+
     soundToggle.addEventListener("click", () => {
-      if (soundPlaying) {
+      if (soundPlaying || currentPreviewAudio) {
+        stopPreviewAudio();
         stopSinisterMusic();
       } else {
         startSinisterMusic();
@@ -825,10 +906,39 @@
 
     document.getElementById("btn-up").addEventListener("click", () => selectTrack(currentTrack - 1));
     document.getElementById("btn-down").addEventListener("click", () => selectTrack(currentTrack + 1));
+
     document.getElementById("btn-action").addEventListener("click", () => {
-      playClickTick(840);
-      dossierScreen.style.borderLeftWidth = "5px";
-      setTimeout(() => { dossierScreen.style.borderLeftWidth = "2px"; }, 220);
+      const now = Date.now();
+      const track = TRACKS_DATA[currentTrack];
+      const isUnlocked = forceUnlockAll || now >= new Date(track.unlockAt).getTime();
+
+      if (!isUnlocked || !track.preview) {
+        playClickTick(320);
+        dossierScreen.textContent = "EXTRAIT INDISPONIBLE : cette piste n'est pas encore débloquée.";
+        return;
+      }
+
+      if (currentPreviewAudio && !currentPreviewAudio.paused) {
+        stopPreviewAudio();
+        dossierScreen.textContent = "Extrait mis en pause.";
+        return;
+      }
+
+      stopSinisterMusic();
+      stopPreviewAudio();
+
+      const audio = new Audio(track.preview);
+      currentPreviewAudio = audio;
+      dossierScreen.textContent = `LECTURE EXTRAIT // ${track.getTitle(now)}...`;
+
+      audio.play().catch(() => {
+        dossierScreen.textContent = "Extrait non encore mis en ligne sur le dépôt.";
+      });
+
+      audio.addEventListener("ended", () => {
+        currentPreviewAudio = null;
+        dossierScreen.textContent = track.getInfo ? track.getInfo(Date.now()) : track.info;
+      });
     });
 
     document.getElementById("riddle-btn").addEventListener("click", () => {
@@ -897,6 +1007,189 @@
       }
     }
 
+    // QUIZ ALÉATOIRE (50 QUESTIONS)
+    const QUESTIONS_77MELOWRLD = [
+      { q: "Quel est l'A.K.A. officiel associé à 77melowrld! ?", opts: ["Commando Invisible", "Fantôme Nocturne", "Shadow 99", "Soldat Zéro"], ans: 0 },
+      { q: "Quel surnom est également lié à 77melowrld! ?", opts: ["Melo boss", "King Drill", "Melo flow", "Boss 77"], ans: 0 },
+      { q: "À quel collectif musical appartient 77melowrld! ?", opts: ["La SECTE", "Le Cercle", "La Brigade", "La Zone"], ans: 0 },
+      { q: "Quel est le titre du projet avec le compte à rebours jusqu'au 18 décembre 2026 ?", opts: ["En attendant Coup d'État", "Dernier Assaut", "Coup d'État Vol. 1", "Avant l'Aube"], ans: 0 },
+      { q: "Quelle est la piste n°1 prévue dans la tracklist d'En attendant Coup d'État ?", opts: ["WARLORD", "TDN", "SEXY", "OUTRO (ÇA DJA)"], ans: 0 },
+      { q: "Quelle piste fait référence à une année et un rappeur précis dans la tracklist ?", opts: ["KAARIS2016", "BOBA2015", "KAARIS2018", "MAITRE2016"], ans: 0 },
+      { q: "Quelle piste de la tracklist est composée de trois lettres mystérieuses ?", opts: ["TDN", "KLM", "ZAP", "NXT"], ans: 0 },
+      { q: "Quel est le titre complet de la piste 04 sur la tension électrique ?", opts: ["3500VOLTS D'ENJAILEMENT", "10000VOLTS NOIR", "3500VOLTS DU TREILLIS", "VOLTAGE 77"], ans: 0 },
+      { q: "Quels artistes de La SECTE apparaissent en featuring sur 3500VOLTS D'ENJAILEMENT ?", opts: ["Loween et Kelianetlf", "Yvan et Morel", "Phares et Kilyane", "Patrick et Loween"], ans: 0 },
+      { q: "Quelle piste de la tracklist évoque le football et le beau jeu ?", opts: ["JOGABONITO", "CAPOEIRA", "FREESTYLE 77", "PANENKA"], ans: 0 },
+      { q: "Quelle piste de la tracklist aborde le quotidien derrière le micro ?", opts: ["VIE D'ARTISTE", "VIE DE RUE", "NUIT BLANCHE", "DERNIER ROUND"], ans: 0 },
+      { q: "Quel est le titre de la piste de clôture (piste 08) ?", opts: ["OUTRO (ÇA DJA)", "FIN DE MISSION", "COUP D'ÉTAT", "SILENCE RADIO"], ans: 0 },
+      { q: "Quel single de 77melowrld! a dépassé les 10 000 streams ?", opts: ["Gâter", "Warlord", "Sexy", "Jogabonito"], ans: 0 },
+      { q: "Parmi ces titres, lequel fait partie du catalogue de 77melowrld! ?", opts: ["LEGENDAIRE", "IMPOSSIBLE", "SURVIVANT", "ÉCLIPSE"], ans: 0 },
+      { q: "Parmi ces titres, lequel fait également partie du catalogue de 77melowrld! ?", opts: ["3 POINTS", "5 ÉTOILES", "9 VIES", "100 CARTES"], ans: 0 },
+      { q: "À quelle heure tombent généralement les révélations de pistes dans le calendrier ?", opts: ["19h00", "12h00", "06h00", "22h30"], ans: 0 },
+      { q: "Quel jour démarre le compte à rebours principal sur le terminal ?", opts: ["6 décembre", "1er décembre", "10 décembre", "15 décembre"], ans: 0 },
+      { q: "Quelle date marque la fin du compte à rebours du projet ?", opts: ["18 décembre à 23h59", "25 décembre à 00h00", "1er janvier à 00h00", "12 décembre à 19h00"], ans: 0 },
+      { q: "Quel code maître débloque l'ensemble de la tracklist dans le terminal ?", opts: ["COUPDETAT77", "MELO77", "SECTE2026", "WARLORD77"], ans: 0 },
+      { q: "Quel motif visuel domine l'identité de la campagne En attendant Coup d'État ?", opts: ["Le treillis / camouflage militaire", "Le néon rose pastel", "Le damier blanc et bleu", "Le motif floral doré"], ans: 0 },
+      { q: "Comment sont financés les projets musicaux de 77melowrld! ?", opts: ["Collectivement par contribution des membres du groupe", "Par un grand label américain", "Uniquement par des sponsors TV", "Par financement public"], ans: 0 },
+      { q: "Quel membre de La SECTE est connu sous le nom d'artiste Kelianetlf ?", opts: ["Kelianetlf", "Loween", "Yvan Kouakou", "Morel Mayobo"], ans: 0 },
+      { q: "Quel autre membre de La SECTE est également artiste sur le projet ?", opts: ["Loween", "Phares Touré", "Kilyane Touré", "Patrick Mayobo"], ans: 0 },
+      { q: "Qui gère la coordination, la promotion et la distribution de La SECTE et de 77melowrld! ?", opts: ["Josias Kouakou", "Un manager externe", "Un algorithme", "Un label parisien"], ans: 0 },
+      { q: "Dans quelle ville d'Abidjan l'univers de 77melowrld! et La SECTE est très présent ?", opts: ["Yopougon", "Plateau", "Cocody", "Marcory"], ans: 0 },
+      { q: "Quel est l'esprit général de la musique de 77melowrld! ?", opts: ["Rap underground sombre et percutant", "Variété acoustique", "Jazz instrumental", "Pop tropicale"], ans: 0 },
+      { q: "Quel mot revient dans le titre de la piste 04 après 3500VOLTS ?", opts: ["D'ENJAILEMENT", "D'ADRÉNALINE", "DE FURIE", "DE PUISSANCE"], ans: 0 },
+      { q: "Quelle mention accompagne le titre de la piste 08 ?", opts: ["(ÇA DJA)", "(FIN)", "(LIVE)", "(REMIX)"], ans: 0 },
+      { q: "Quel jour est prévue l'ouverture de la piste 01 WARLORD à 19h ?", opts: ["7 décembre", "6 décembre", "9 décembre", "12 décembre"], ans: 0 },
+      { q: "Quel jour est prévue l'ouverture de la piste 02 KAARIS2016 à 19h ?", opts: ["8 décembre", "7 décembre", "11 décembre", "14 décembre"], ans: 0 },
+      { q: "Quel jour est prévue l'ouverture de la piste 03 TDN à 19h ?", opts: ["9 décembre", "8 décembre", "10 décembre", "13 décembre"], ans: 0 },
+      { q: "Quel jour est prévue l'ouverture de la piste 04 3500VOLTS D'ENJAILEMENT à 19h ?", opts: ["10 décembre", "9 décembre", "12 décembre", "15 décembre"], ans: 0 },
+      { q: "Quel jour est prévue l'ouverture de la piste 05 SEXY à 19h ?", opts: ["13 décembre", "11 décembre", "14 décembre", "16 décembre"], ans: 0 },
+      { q: "Quelles pistes sont programmées pour s'ouvrir le 15 décembre à 19h ?", opts: ["JOGABONITO et VIE D'ARTISTE", "WARLORD et TDN", "SEXY et OUTRO (ÇA DJA)", "KAARIS2016 et SEXY"], ans: 0 },
+      { q: "Quel jour sont révélés officiellement les featurings sur 3500VOLTS D'ENJAILEMENT ?", opts: ["16 décembre", "10 décembre", "12 décembre", "18 décembre"], ans: 0 },
+      { q: "Quel jour est prévue l'ouverture de la piste 08 OUTRO (ÇA DJA) à 19h ?", opts: ["17 décembre", "15 décembre", "16 décembre", "18 décembre"], ans: 0 },
+      { q: "Quel événement s'est déroulé en juillet 2026 à Yopougon pour 77melowrld! ?", opts: ["Un live showcase au Stat Bar VIP", "Un concert au stade", "Un festival à Paris", "Une battle radio"], ans: 0 },
+      { q: "Quelle tension électrique est mise en avant dans le thème surtension du site ?", opts: ["3500 VOLTS", "220 VOLTS", "1000 VOLTS", "5000 VOLTS"], ans: 0 },
+      { q: "Quel est le nom de la communauté liée à l'univers du projet ?", opts: ["Sevenfam / Seven Fam's", "Secte Club", "Warlord Gang", "Volt Squad"], ans: 0 },
+      { q: "Quel type de son accompagne l'ambiance du terminal avant les extraits ?", opts: ["Une nappe / drone sombre", "Un beat afro-house", "Une guitare acoustique", "Un générique synthwave"], ans: 0 },
+      { q: "Combien de pistes composent la tracklist affichée sur le terminal ?", opts: ["8 pistes", "6 pistes", "10 pistes", "12 pistes"], ans: 0 },
+      { q: "Quel mot-clé correspond au nom du collectif dans le décrypteur ?", opts: ["SEVENFAM", "DRILL77", "ABIDJAN99", "SOLO77"], ans: 0 },
+      { q: "Quel mot-clé correspond à l'esthétique militaire dans le décrypteur ?", opts: ["TREILLIS", "COSTUME", "SMOKING", "ARMURE"], ans: 0 },
+      { q: "Quel mot-clé correspond au nom de l'artiste sans point d'exclamation dans le décrypteur ?", opts: ["77MELOWRLD", "MELOWORLD", "COMMANDO77", "INVISIBLE77"], ans: 0 },
+      { q: "Quel est le rôle central de 77melowrld! dans le projet ?", opts: ["Artiste principal / rappeur", "Ingénieur lumière", "Photographe officiel", "DJ résident"], ans: 0 },
+      { q: "Quel mot figure en majuscules dans le titre du projet après EN ATTENDANT ?", opts: ["COUP D'ÉTAT", "RÉVOLUTION", "L'ASSAUT", "LE RÉVEIL"], ans: 0 },
+      { q: "Quelle ambiance visuelle caractérise l'interface du site ?", opts: ["Terminal vert sur fond très sombre", "Page blanche minimaliste", "Thème arc-en-ciel", "Interface bleu clair"], ans: 0 },
+      { q: "Quelle est la particularité du tirage des questions dans ce quiz ?", opts: ["Il est aléatoire d'un visiteur à l'autre", "Tout le monde a toujours les mêmes 5 questions", "Les questions sont triées par ordre alphabétique", "Il n'y a qu'une seule question possible"], ans: 0 },
+      { q: "Quel mot décrit le mieux l'approche du projet sur le site ?", opts: ["Teasing progressif et mystérieux", "Vente directe en boutique", "Blog de cuisine", "Forum sportif"], ans: 0 },
+      { q: "Qui est au cœur de l'opération musicale annoncée sur le terminal ?", opts: ["77melowrld! (Commando Invisible)", "Un groupe de rock", "Un duo de DJ", "Une chorale"], ans: 0 }
+    ];
+
+    const QUESTIONS_PER_GAME = 7;
+    let pool = [];
+    let currentIdx = 0;
+    let score = 0;
+    let answered = false;
+
+    const quizIntro = document.getElementById("quiz-intro");
+    const quizPlay = document.getElementById("quiz-play");
+    const quizEnd = document.getElementById("quiz-end");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizProgressEl = document.getElementById("quiz-progress");
+    const quizQuestionEl = document.getElementById("quiz-question");
+    const quizOptionsEl = document.getElementById("quiz-options");
+    const quizFeedbackEl = document.getElementById("quiz-feedback");
+    const quizNextWrap = document.getElementById("quiz-next-wrap");
+    const quizFinalText = document.getElementById("quiz-final-text");
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      const count = Math.min(QUESTIONS_PER_GAME, QUESTIONS_77MELOWRLD.length);
+      pool = shuffleArray(QUESTIONS_77MELOWRLD).slice(0, count);
+      currentIdx = 0;
+      score = 0;
+      quizScoreEl.textContent = `SCORE : 0/${count}`;
+      quizIntro.style.display = "none";
+      quizEnd.style.display = "none";
+      quizPlay.style.display = "block";
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answered = false;
+      quizFeedbackEl.textContent = "";
+      quizNextWrap.style.display = "none";
+      quizOptionsEl.innerHTML = "";
+
+      const item = pool[currentIdx];
+      quizProgressEl.textContent = `QUESTION ${currentIdx + 1} / ${pool.length}`;
+      quizQuestionEl.textContent = item.q;
+
+      const indexedOpts = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      const shuffledOpts = shuffleArray(indexedOpts);
+
+      shuffledOpts.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "key-btn";
+        btn.style.textAlign = "left";
+        btn.style.padding = "6px 8px";
+        btn.textContent = opt.text;
+
+        btn.addEventListener("click", () => {
+          if (answered) return;
+          answered = true;
+
+          const allBtns = quizOptionsEl.querySelectorAll("button");
+          allBtns.forEach((b) => (b.disabled = true));
+
+          if (opt.isCorrect) {
+            score++;
+            btn.style.background = "var(--green)";
+            btn.style.color = "var(--bg)";
+            quizFeedbackEl.textContent = "VALIDÉ // Bonne réponse.";
+          } else {
+            btn.style.borderColor = "#ff3b3b";
+            btn.style.color = "#ff3b3b";
+            const goodText = item.opts[item.ans];
+            quizFeedbackEl.textContent = `ERREUR // Réponse attendue : ${goodText}`;
+          }
+
+          quizScoreEl.textContent = `SCORE : ${score}/${pool.length}`;
+          quizNextWrap.style.display = "flex";
+        });
+
+        quizOptionsEl.appendChild(btn);
+      });
+    }
+
+    document.getElementById("quiz-start-btn").addEventListener("click", startQuiz);
+    document.getElementById("quiz-restart-btn").addEventListener("click", startQuiz);
+
+    document.getElementById("quiz-next-btn").addEventListener("click", () => {
+      currentIdx++;
+      if (currentIdx < pool.length) {
+        renderQuestion();
+      } else {
+        quizPlay.style.display = "none";
+        quizEnd.style.display = "block";
+        const mention =
+          score === pool.length
+            ? "NIVEAU COMMANDO INVISIBLE : sans faute !"
+            : score >= Math.ceil(pool.length / 2)
+            ? "SOLIDE : tu connais bien l'univers Sevenfam."
+            : "À REVOIR : replonge dans les dossiers et la tracklist.";
+        quizFinalText.textContent = `SESSION TERMINÉE — Score final : ${score}/${pool.length}. ${mention}`;
+      }
+    });
+
+    // PRÉ-SAUVEGARDE (à remplir dès que tu as le lien)
+    const PRESAVE_URL = "";
+
+    const presaveLink = document.getElementById("presave-link");
+    const presaveStatus = document.getElementById("presave-status");
+    const presaveDesc = document.getElementById("presave-desc");
+
+    function updatePresaveButton() {
+      if (PRESAVE_URL && PRESAVE_URL.trim() !== "") {
+        presaveLink.href = PRESAVE_URL.trim();
+        presaveLink.style.opacity = "1";
+        presaveLink.style.pointerEvents = "auto";
+        presaveStatus.textContent = "ACTIF";
+        presaveDesc.textContent = "Le lien de pré-sauvegarde est disponible. Clique ci-dessous pour enregistrer le projet.";
+      } else {
+        presaveLink.href = "#";
+        presaveLink.style.opacity = "0.65";
+        presaveLink.style.pointerEvents = "none";
+        presaveStatus.textContent = "EN ATTENTE";
+      }
+    }
+
+    updatePresaveButton();
     updateState();
     setInterval(updateState, 1000);
   </script>
