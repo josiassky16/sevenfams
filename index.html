@@ -14,7 +14,7 @@
       --green-faint: rgba(92, 255, 114, 0.06);
       --voltage: #d4ff3b;
       --alert: #ff3b3b;
-      --cover-url: url("cover.jpg");
+      --cover-url: url("SSS.jpeg");
     }
 
     * {
@@ -37,32 +37,42 @@
       position: relative;
     }
 
-    /* COVER EN ARRIÈRE-PLAN (ACTIVÉE À LA FIN DU DÉCOMPTE) */
+    /* COVER MISE EN ÉVIDENCE AU MILIEU DANS L'ESTHÉTIQUE MILITAIRE */
     .cover-bg {
       position: fixed;
       inset: 0;
-      background-image: var(--cover-url);
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       opacity: 0;
-      filter: grayscale(75%) contrast(1.25) brightness(0.35) sepia(25%) hue-rotate(55deg);
-      transform: scale(1.04);
       transition: opacity 0.8s ease;
       pointer-events: none;
       z-index: 0;
     }
 
-    .cover-bg::after {
+    .cover-frame {
+      width: min(88vw, 460px);
+      aspect-ratio: 1 / 1;
+      background-image: var(--cover-url);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border: 1px solid var(--green);
+      box-shadow: 0 0 60px rgba(92, 255, 114, 0.22), inset 0 0 40px rgba(0, 0, 0, 0.75);
+      filter: grayscale(65%) contrast(1.25) brightness(0.55) sepia(20%) hue-rotate(48deg);
+      position: relative;
+    }
+
+    .cover-frame::after {
       content: "";
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at center, rgba(6, 12, 8, 0.55) 0%, rgba(2, 4, 3, 0.92) 100%),
+        radial-gradient(circle at center, rgba(6, 12, 8, 0.25) 0%, rgba(2, 4, 3, 0.82) 100%),
         repeating-linear-gradient(
           to bottom,
-          rgba(92, 255, 114, 0.04) 0px,
-          rgba(92, 255, 114, 0.04) 1px,
+          rgba(92, 255, 114, 0.05) 0px,
+          rgba(92, 255, 114, 0.05) 1px,
           transparent 1px,
           transparent 4px
         );
@@ -147,7 +157,7 @@
       z-index: 5;
       width: 100%;
       max-width: 560px;
-      background: rgba(6, 10, 7, 0.88);
+      background: rgba(6, 10, 7, 0.78);
       backdrop-filter: blur(2px);
       border: 1px solid var(--green-dim);
       box-shadow: 0 0 35px rgba(92, 255, 114, 0.1), inset 0 0 25px rgba(92, 255, 114, 0.04);
@@ -157,7 +167,7 @@
 
     body.final-state .terminal {
       border-color: var(--green);
-      box-shadow: 0 0 40px rgba(92, 255, 114, 0.2), inset 0 0 25px rgba(92, 255, 114, 0.08);
+      box-shadow: 0 0 45px rgba(92, 255, 114, 0.22), inset 0 0 25px rgba(92, 255, 114, 0.08);
     }
 
     .terminal.mode-voltage {
@@ -195,12 +205,6 @@
       font-size: 12px;
       letter-spacing: 1px;
       margin-bottom: 16px;
-    }
-
-    .top-actions {
-      display: flex;
-      gap: 6px;
-      align-items: center;
     }
 
     .rec-badge {
@@ -503,7 +507,9 @@
   </style>
 </head>
 <body>
-  <div class="cover-bg" id="cover-bg" aria-hidden="true"></div>
+  <div class="cover-bg" id="cover-bg" aria-hidden="true">
+    <div class="cover-frame"></div>
+  </div>
 
   <div class="fx-layer">
     <div class="radar-ring"></div>
@@ -513,10 +519,7 @@
   <main class="terminal" id="terminal">
     <div class="top-bar">
       <span class="rec-badge"><span class="dot"></span><span id="top-code">SIGNAL // 77MELOWRLD!</span></span>
-      <div class="top-actions">
-        <button class="sound-btn" id="preview-final-btn" type="button">APERÇU FINAL</button>
-        <button class="sound-btn" id="sound-toggle" type="button">PLAY ►</button>
-      </div>
+      <button class="sound-btn" id="sound-toggle" type="button">PLAY ►</button>
     </div>
 
     <header class="hero">
@@ -636,6 +639,9 @@
   </main>
 
   <script>
+    // Mets true pour voir le rendu final tout de suite, ou false pour attendre la fin du décompte
+    const SHOW_FINAL_COVER = true;
+
     const START_CHRONO = new Date("2026-12-06T00:00:00").getTime();
     const END_CHRONO = new Date("2026-12-18T23:59:59").getTime();
     const FEAT_CLUE_1 = new Date("2026-12-11T19:00:00").getTime();
@@ -643,7 +649,6 @@
     const FEAT_REVEAL = new Date("2026-12-16T19:00:00").getTime();
 
     let forceUnlockAll = false;
-    let previewFinalMode = false;
 
     const TRACKS_DATA = [
       {
@@ -683,13 +688,13 @@
         unlockAt: "2026-12-10T19:00:00",
         lockedLabel: "[ PISTE 05 // DÉBLOCAGE 10/12 - 19H ]",
         getTitle: (now) => {
-          if (forceUnlockAll || previewFinalMode || now >= FEAT_REVEAL) return "3500VOLTS D'ENJAILEMENT (FT. LOWEEN & KELIANETLF)";
+          if (forceUnlockAll || isFinalReached(now) || now >= FEAT_REVEAL) return "3500VOLTS D'ENJAILEMENT (FT. LOWEEN & KELIANETLF)";
           if (now >= FEAT_CLUE_2) return "3500VOLTS D'ENJAILEMENT (FT. L*W**N & K*L****T*F)";
           if (now >= FEAT_CLUE_1) return "3500VOLTS D'ENJAILEMENT (FT. L***** & K*********)";
           return "3500VOLTS D'ENJAILEMENT (FT. *** & ***)";
         },
         getInfo: (now) => {
-          if (forceUnlockAll || previewFinalMode || now >= FEAT_REVEAL) return "05 // 3500VOLTS D'ENJAILEMENT : LOWEEN & KELIANETLF.";
+          if (forceUnlockAll || isFinalReached(now) || now >= FEAT_REVEAL) return "05 // 3500VOLTS D'ENJAILEMENT : LOWEEN & KELIANETLF.";
           if (now >= FEAT_CLUE_2) return "05 // 3500VOLTS D'ENJAILEMENT : Décryptage partiel... Révélation le 16/12 à 19h.";
           if (now >= FEAT_CLUE_1) return "05 // 3500VOLTS D'ENJAILEMENT : Premières lettres détectées (L***** & K*********).";
           return "05 // 3500VOLTS D'ENJAILEMENT : Haute tension. Deux invités dans l'ombre.";
@@ -820,7 +825,6 @@
     const riddleInput = document.getElementById("riddle-input");
     const riddleFeedback = document.getElementById("riddle-feedback");
     const soundToggle = document.getElementById("sound-toggle");
-    const previewFinalBtn = document.getElementById("preview-final-btn");
 
     let currentTrack = 0;
     let previouslyUnlockedIds = new Set();
@@ -830,7 +834,7 @@
     let currentPreviewAudio = null;
 
     function isFinalReached(now) {
-      return previewFinalMode || now > END_CHRONO;
+      return SHOW_FINAL_COVER || now > END_CHRONO;
     }
 
     function startSinisterMusic() {
@@ -913,13 +917,6 @@
       } else {
         startSinisterMusic();
       }
-    });
-
-    previewFinalBtn.addEventListener("click", () => {
-      previewFinalMode = !previewFinalMode;
-      previewFinalBtn.classList.toggle("active", previewFinalMode);
-      previewFinalBtn.textContent = previewFinalMode ? "QUITTER APERÇU" : "APERÇU FINAL";
-      updateState();
     });
 
     function playClickTick(freq = 560) {
@@ -1029,10 +1026,7 @@
 
       if (val === "COUPDETAT77") {
         forceUnlockAll = true;
-        previewFinalMode = true;
-        previewFinalBtn.classList.add("active");
-        previewFinalBtn.textContent = "QUITTER APERÇU";
-        riddleFeedback.textContent = "ACCÈS TOTAL DÉVERROUILLÉ : MODE FINAL & COVER DE FOND ACTIVÉS.";
+        riddleFeedback.textContent = "ACCÈS TOTAL DÉVERROUILLÉ : TOUTE LA TRACKLIST ET LES FEATS SONT VISIBLES.";
         updateState();
       } else if (val === "LOWEEN" || val === "KELIANETLF") {
         riddleFeedback.textContent = `SIGNAL RECONNU : ${val} FAIT PARTIE DE L'OPÉRATION.`;
@@ -1070,8 +1064,8 @@
       }
 
       if (finalActive) {
-        dailyTag.textContent = "OPÉRATION RÉUSSIE // MODE FINAL";
-        dailyMsg.textContent = "77MELOWRLD! — EN ATTENDANT COUP D'ÉTAT : DÉCOMPTE TERMINÉ, COVER MILITAIRE ACTIVE.";
+        dailyTag.textContent = "OPÉRATION RÉUSSIE // RENDU FINAL";
+        dailyMsg.textContent = "77MELOWRLD! — EN ATTENDANT COUP D'ÉTAT : COVER MISE EN ÉVIDENCE, SIGNAL ACTIF.";
         terminal.className = "terminal";
         topCode.textContent = "SIGNAL ACTIF // 77MELOWRLD!";
       } else {
