@@ -14,7 +14,6 @@
       --green-faint: rgba(92, 255, 114, 0.06);
       --voltage: #d4ff3b;
       --alert: #ff3b3b;
-      --cover-url: url("SSS.jpeg");
     }
 
     *, *::before, *::after {
@@ -31,55 +30,10 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: flex-start;
       padding: 16px;
       overflow-x: hidden;
       position: relative;
-    }
-
-    /* COVER MISE EN ÉVIDENCE AU MILIEU DANS L'ESTHÉTIQUE MILITAIRE */
-    .cover-bg {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      opacity: 0;
-      transition: opacity 0.8s ease;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .cover-frame {
-      width: min(88vw, 460px);
-      aspect-ratio: 1 / 1;
-      background-image: var(--cover-url);
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      border: 1px solid var(--green);
-      box-shadow: 0 0 60px rgba(92, 255, 114, 0.25), inset 0 0 40px rgba(0, 0, 0, 0.75);
-      filter: grayscale(65%) contrast(1.25) brightness(0.6) sepia(20%) hue-rotate(48deg);
-      position: relative;
-    }
-
-    .cover-frame::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at center, rgba(6, 12, 8, 0.2) 0%, rgba(2, 4, 3, 0.8) 100%),
-        repeating-linear-gradient(
-          to bottom,
-          rgba(92, 255, 114, 0.05) 0px,
-          rgba(92, 255, 114, 0.05) 1px,
-          transparent 1px,
-          transparent 4px
-        );
-    }
-
-    body.final-state .cover-bg {
-      opacity: 1;
     }
 
     body::before {
@@ -101,7 +55,7 @@
       content: "";
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, transparent 55%, rgba(0, 0, 0, 0.8) 100%);
+      background: radial-gradient(circle at center, transparent 55%, rgba(0, 0, 0, 0.82) 100%);
       pointer-events: none;
       z-index: 9;
     }
@@ -123,7 +77,7 @@
       transform: translate(-50%, -50%);
       border-radius: 50%;
       border: 1px solid var(--green-dim);
-      opacity: 0.22;
+      opacity: 0.18;
     }
 
     .radar-ring::after {
@@ -142,9 +96,9 @@
       height: 480px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      background: conic-gradient(from 0deg, rgba(92, 255, 114, 0.16), transparent 65deg);
+      background: conic-gradient(from 0deg, rgba(92, 255, 114, 0.15), transparent 65deg);
       animation: spinRadar 6s linear infinite;
-      opacity: 0.35;
+      opacity: 0.3;
     }
 
     @keyframes spinRadar {
@@ -157,17 +111,16 @@
       z-index: 5;
       width: 100%;
       max-width: 560px;
-      background: rgba(6, 10, 7, 0.78);
-      backdrop-filter: blur(2px);
+      background: rgba(6, 10, 7, 0.92);
       border: 1px solid var(--green-dim);
-      box-shadow: 0 0 35px rgba(92, 255, 114, 0.1), inset 0 0 25px rgba(92, 255, 114, 0.04);
+      box-shadow: 0 0 35px rgba(92, 255, 114, 0.12), inset 0 0 25px rgba(92, 255, 114, 0.04);
       padding: 20px 18px;
       transition: all 0.35s ease;
     }
 
     body.final-state .terminal {
       border-color: var(--green);
-      box-shadow: 0 0 45px rgba(92, 255, 114, 0.22), inset 0 0 25px rgba(92, 255, 114, 0.08);
+      box-shadow: 0 0 45px rgba(92, 255, 114, 0.24), inset 0 0 25px rgba(92, 255, 114, 0.08);
     }
 
     .terminal.mode-voltage {
@@ -316,6 +269,97 @@
 
     .terminal.mode-voltage .voltage-meter {
       display: block;
+    }
+
+    /* RENDU COVER CENTRALE MISE EN AVANT */
+    .cover-showcase {
+      border: 1px solid var(--green-dim);
+      background: rgba(0, 0, 0, 0.65);
+      padding: 14px;
+      margin-bottom: 16px;
+      text-align: center;
+      transition: all 0.45s ease;
+    }
+
+    body.final-state .cover-showcase {
+      border-color: var(--green);
+      box-shadow: 0 0 28px rgba(92, 255, 114, 0.22);
+      background: rgba(92, 255, 114, 0.04);
+    }
+
+    .cover-showcase-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--green-dim);
+    }
+
+    .cover-stage {
+      width: min(76vw, 310px);
+      aspect-ratio: 1 / 1;
+      margin: 0 auto 12px;
+      border: 1px solid var(--green-dim);
+      background: #020503;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    body.final-state .cover-stage {
+      border-color: var(--green);
+      box-shadow: 0 0 30px rgba(92, 255, 114, 0.28);
+    }
+
+    .cover-locked-box {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--green-soft);
+    }
+
+    .cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    body.final-state .cover-img {
+      display: block;
+      animation: coverReveal 0.7s ease;
+    }
+
+    body.final-state .cover-locked-box {
+      display: none;
+    }
+
+    @keyframes coverReveal {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .cover-caption-title {
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1.8px;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .cover-caption-sub {
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--green-soft);
     }
 
     .daily-panel {
@@ -525,10 +569,6 @@
   </style>
 </head>
 <body>
-  <div class="cover-bg" id="cover-bg" aria-hidden="true">
-    <div class="cover-frame"></div>
-  </div>
-
   <div class="fx-layer">
     <div class="radar-ring"></div>
     <div class="radar-sweep"></div>
@@ -551,6 +591,24 @@
       <div class="chrono-status" id="chrono-status">INITIALISATION DU SIGNAL...</div>
       <div class="chrono-digits" id="chrono-digits">--J : --H : --M : --S</div>
       <div class="voltage-meter" id="voltage-meter">SURTENSION DÉTECTÉE : 3500 VOLTS</div>
+    </section>
+
+    <!-- COVER CENTRALE MISE EN AVANT -->
+    <section class="cover-showcase" id="cover-showcase">
+      <div class="cover-showcase-top">
+        <span id="cover-label">COVER // DOSSIER VISUEL</span>
+        <span id="cover-badge">[ VERROUILLÉE ]</span>
+      </div>
+      <div class="cover-stage">
+        <div class="cover-locked-box">
+          <div style="font-size: 24px;">[ 🔒 ]</div>
+          <div>COVER EN ATTENTE</div>
+          <div style="font-size: 10.5px; opacity: 0.8;">DÉVERROUILLAGE LE 06 DÉCEMBRE À 19H00</div>
+        </div>
+        <img src="SSS.jpeg" alt="SEVENFAM : EN ATTENDANT COUP D'ETAT. — 77melowrld!" class="cover-img" />
+      </div>
+      <div class="cover-caption-title">SEVENFAM : EN ATTENDANT COUP D'ETAT.</div>
+      <div class="cover-caption-sub" id="cover-caption-sub">77melowrld! — DÉVERROUILLAGE PRÉVU LE 06/12/2026</div>
     </section>
 
     <section class="daily-panel">
@@ -657,7 +715,6 @@
   </main>
 
   <script>
-    // Garde false pour respecter le décompte jusqu'au 6 décembre (passe à true uniquement pour tester la cover avant l'heure)
     const SHOW_FINAL_COVER = false;
 
     const UNLOCK_COVER_DATE = new Date("2026-12-06T19:00:00").getTime();
@@ -830,6 +887,9 @@
     const topCode = document.getElementById("top-code");
     const chronoStatus = document.getElementById("chrono-status");
     const chronoDigits = document.getElementById("chrono-digits");
+    const coverLabel = document.getElementById("cover-label");
+    const coverBadge = document.getElementById("cover-badge");
+    const coverCaptionSub = document.getElementById("cover-caption-sub");
     const dailyTag = document.getElementById("daily-tag");
     const dailyMsg = document.getElementById("daily-msg");
     const tracklistEl = document.getElementById("tracklist");
@@ -1062,7 +1122,6 @@
       });
     });
 
-    // QUIZ ALÉATOIRE 77MELOWRLD!
     const QUIZ_BANK = [
       { q: "Quel est l'alias / A.K.A. de 77melowrld! ?", opts: ["Commando Invisible", "Ghost Ops", "Phantom 77"], ans: 0 },
       { q: "Quel est le nom du projet annoncé ?", opts: ["En Attendant Coup d'État", "Dernier Bastion", "Signal Noir"], ans: 0 },
@@ -1161,10 +1220,18 @@
       const now = Date.now();
       const coverUnlocked = isCoverUnlocked(now);
 
-      // Cover mise en avant dès le 6 décembre à 19h00 (ou via COUPDETAT77 / SHOW_FINAL_COVER)
       document.body.classList.toggle("final-state", coverUnlocked);
 
-      // Avant le 6 déc 19h00 : décompte jusqu'au 6 décembre. Après : vrai décompte final jusqu'au 18 déc 23h59.
+      if (coverUnlocked) {
+        coverLabel.textContent = "COVER OFFICIELLE // SIGNAL ACTIF";
+        coverBadge.textContent = "[ DÉVERROUILLÉE ]";
+        coverCaptionSub.textContent = "77melowrld! — SORTIE OFFICIELLE EN COURS DE DÉCOMPTE";
+      } else {
+        coverLabel.textContent = "COVER // DOSSIER VISUEL";
+        coverBadge.textContent = "[ VERROUILLÉE ]";
+        coverCaptionSub.textContent = "77melowrld! — DÉVERROUILLAGE PRÉVU LE 06/12/2026 À 19H00";
+      }
+
       if (!coverUnlocked) {
         chronoStatus.textContent = "DÉCOMPTE AVANT COVER // 06 DÉCEMBRE - 19H00";
         chronoDigits.textContent = formatTime(UNLOCK_COVER_DATE - now);
