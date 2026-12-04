@@ -14,6 +14,7 @@
       --green-faint: rgba(92, 255, 114, 0.06);
       --voltage: #d4ff3b;
       --alert: #ff3b3b;
+      --cover-url: url("cover.jpg");
     }
 
     * {
@@ -34,6 +35,41 @@
       padding: 16px;
       overflow-x: hidden;
       position: relative;
+    }
+
+    /* COVER EN ARRIÈRE-PLAN (ACTIVÉE À LA FIN DU DÉCOMPTE) */
+    .cover-bg {
+      position: fixed;
+      inset: 0;
+      background-image: var(--cover-url);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      filter: grayscale(75%) contrast(1.25) brightness(0.35) sepia(25%) hue-rotate(55deg);
+      transform: scale(1.04);
+      transition: opacity 0.8s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .cover-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(6, 12, 8, 0.55) 0%, rgba(2, 4, 3, 0.92) 100%),
+        repeating-linear-gradient(
+          to bottom,
+          rgba(92, 255, 114, 0.04) 0px,
+          rgba(92, 255, 114, 0.04) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+    }
+
+    body.final-state .cover-bg {
+      opacity: 1;
     }
 
     body::before {
@@ -111,11 +147,17 @@
       z-index: 5;
       width: 100%;
       max-width: 560px;
-      background: var(--panel);
+      background: rgba(6, 10, 7, 0.88);
+      backdrop-filter: blur(2px);
       border: 1px solid var(--green-dim);
       box-shadow: 0 0 35px rgba(92, 255, 114, 0.1), inset 0 0 25px rgba(92, 255, 114, 0.04);
       padding: 20px 18px;
       transition: all 0.35s ease;
+    }
+
+    body.final-state .terminal {
+      border-color: var(--green);
+      box-shadow: 0 0 40px rgba(92, 255, 114, 0.2), inset 0 0 25px rgba(92, 255, 114, 0.08);
     }
 
     .terminal.mode-voltage {
@@ -148,9 +190,17 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
       font-size: 12px;
       letter-spacing: 1px;
       margin-bottom: 16px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
     }
 
     .rec-badge {
@@ -266,7 +316,7 @@
 
     .daily-panel {
       border: 1px solid var(--green-dim);
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.52);
       padding: 12px;
       margin-bottom: 16px;
     }
@@ -404,6 +454,37 @@
       color: var(--bg);
     }
 
+    .presave-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .presave-cta {
+      flex: 1;
+      min-width: 210px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--green);
+      color: var(--bg);
+      border: 1px solid var(--green);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      padding: 8px 12px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .presave-cta:hover {
+      background: transparent;
+      color: var(--green);
+    }
+
     .footer {
       display: flex;
       justify-content: space-between;
@@ -422,6 +503,8 @@
   </style>
 </head>
 <body>
+  <div class="cover-bg" id="cover-bg" aria-hidden="true"></div>
+
   <div class="fx-layer">
     <div class="radar-ring"></div>
     <div class="radar-sweep"></div>
@@ -430,7 +513,10 @@
   <main class="terminal" id="terminal">
     <div class="top-bar">
       <span class="rec-badge"><span class="dot"></span><span id="top-code">SIGNAL // 77MELOWRLD!</span></span>
-      <button class="sound-btn" id="sound-toggle" type="button">PLAY ►</button>
+      <div class="top-actions">
+        <button class="sound-btn" id="preview-final-btn" type="button">APERÇU FINAL</button>
+        <button class="sound-btn" id="sound-toggle" type="button">PLAY ►</button>
+      </div>
     </div>
 
     <header class="hero">
@@ -479,6 +565,30 @@
       </div>
     </div>
 
+    <!-- BLOC PRÉ-SAUVEGARDE DA TERMINAL -->
+    <section class="daily-panel" id="presave-panel">
+      <div class="daily-header">
+        <span>PRÉ-SAUVEGARDE // EN ATTENDANT COUP D'ÉTAT</span>
+        <span id="presave-status">PRÊT</span>
+      </div>
+      <p class="daily-msg" id="presave-desc">
+        Accès direct à la pré-sauvegarde / pré-commande du projet via le signal DistroKid, intégré dans l'interface SEVENFAM.
+      </p>
+      <div class="presave-actions">
+        <a
+          id="presave-link"
+          href="https://distrokid.com/hyperfollow/77melowrld/sevenfam--en-attendant-coup-detat-3"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="presave-cta"
+        >
+          ► PRÉ-SAUVEGARDER LE PROJET
+        </a>
+        <button class="key-btn" id="presave-copy-btn" type="button">COPIER LIEN</button>
+      </div>
+      <div class="riddle-feedback" id="presave-feedback"></div>
+    </section>
+
     <!-- BLOC QUIZ ALÉATOIRE 77MELOWRLD! -->
     <section class="daily-panel" id="quiz-panel">
       <div class="daily-header">
@@ -519,32 +629,9 @@
       </div>
     </section>
 
-    <!-- BLOC PRÉ-SAUVEGARDE -->
-    <section class="daily-panel" id="presave-panel">
-      <div class="daily-header">
-        <span>PRÉ-SAUVEGARDE // EN ATTENDANT COUP D'ÉTAT</span>
-        <span id="presave-status">EN ATTENTE</span>
-      </div>
-      <p class="daily-msg" id="presave-desc">
-        Prépare ton accès anticipé pour la sortie officielle. Le lien de pré-sauvegarde sera activé ici dès qu'il est prêt.
-      </p>
-      <div class="riddle-box">
-        <a
-          id="presave-link"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="riddle-btn"
-          style="display:flex; align-items:center; justify-content:center; width:100%; height:32px; text-decoration:none; opacity:0.65; pointer-events:none;"
-        >
-          PRÉ-SAUVEGARDER LE PROJET ►
-        </a>
-      </div>
-    </section>
-
     <footer class="footer">
       <span>COMMANDO INVISIBLE</span>
-      <span>TRELLIS // **/12/2026</span>
+      <span>TREILLIS // **/12/2026</span>
     </footer>
   </main>
 
@@ -556,57 +643,58 @@
     const FEAT_REVEAL = new Date("2026-12-16T19:00:00").getTime();
 
     let forceUnlockAll = false;
+    let previewFinalMode = false;
 
     const TRACKS_DATA = [
       {
         id: "t1",
-        unlockAt: "2026-12-07T19:00:00",
-        lockedLabel: "[ PISTE 01 // DÉBLOCAGE 07/12 - 19H ]",
-        getTitle: () => "WARLORD",
-        info: "01 // WARLORD : L'ouverture des hostilités. Les extraits audio seront ajoutés prochainement.",
-        preview: "extraits/01-warlord.mp3"
+        unlockAt: "2026-12-06T00:00:00",
+        lockedLabel: "[ PISTE 01 // DÉBLOCAGE 06/12 - 00H ]",
+        getTitle: () => "MELOBØSS",
+        info: "01 // MELOBØSS : Signal principal de l'opération.",
+        preview: "extraits/01-meloboss.mp3"
       },
       {
         id: "t2",
-        unlockAt: "2026-12-08T19:00:00",
-        lockedLabel: "[ PISTE 02 // DÉBLOCAGE 08/12 - 19H ]",
-        getTitle: () => "KAARIS2016",
-        info: "02 // KAARIS2016 : Énergie sombre et impact lourd.",
-        preview: "extraits/02-kaaris2016.mp3"
+        unlockAt: "2026-12-07T19:00:00",
+        lockedLabel: "[ PISTE 02 // DÉBLOCAGE 07/12 - 19H ]",
+        getTitle: () => "WARLORD",
+        info: "02 // WARLORD : L'ouverture des hostilités.",
+        preview: "extraits/02-warlord.mp3"
       },
       {
         id: "t3",
-        unlockAt: "2026-12-09T19:00:00",
-        lockedLabel: "[ PISTE 03 // DÉBLOCAGE 09/12 - 19H ]",
-        getTitle: () => "TDN",
-        info: "03 // TDN : Code interne classifié.",
-        preview: "extraits/03-tdn.mp3"
+        unlockAt: "2026-12-08T19:00:00",
+        lockedLabel: "[ PISTE 03 // DÉBLOCAGE 08/12 - 19H ]",
+        getTitle: () => "KAARIS2016",
+        info: "03 // KAARIS2016 : Énergie sombre et impact lourd.",
+        preview: "extraits/03-kaaris2016.mp3"
       },
       {
         id: "t4",
+        unlockAt: "2026-12-09T19:00:00",
+        lockedLabel: "[ PISTE 04 // DÉBLOCAGE 09/12 - 19H ]",
+        getTitle: () => "TDN",
+        info: "04 // TDN : Code interne classifié.",
+        preview: "extraits/04-tdn.mp3"
+      },
+      {
+        id: "t5",
         unlockAt: "2026-12-10T19:00:00",
-        lockedLabel: "[ PISTE 04 // DÉBLOCAGE 10/12 - 19H ]",
+        lockedLabel: "[ PISTE 05 // DÉBLOCAGE 10/12 - 19H ]",
         getTitle: (now) => {
-          if (forceUnlockAll || now >= FEAT_REVEAL) return "3500VOLTS D'ENJAILEMENT (FT. LOWEEN & KELIANETLF)";
+          if (forceUnlockAll || previewFinalMode || now >= FEAT_REVEAL) return "3500VOLTS D'ENJAILEMENT (FT. LOWEEN & KELIANETLF)";
           if (now >= FEAT_CLUE_2) return "3500VOLTS D'ENJAILEMENT (FT. L*W**N & K*L****T*F)";
           if (now >= FEAT_CLUE_1) return "3500VOLTS D'ENJAILEMENT (FT. L***** & K*********)";
           return "3500VOLTS D'ENJAILEMENT (FT. *** & ***)";
         },
         getInfo: (now) => {
-          if (forceUnlockAll || now >= FEAT_REVEAL) return "04 // 3500VOLTS D'ENJAILEMENT : LOWEEN & KELIANETLF.";
-          if (now >= FEAT_CLUE_2) return "04 // 3500VOLTS D'ENJAILEMENT : Décryptage partiel... Révélation le 16/12 à 19h.";
-          if (now >= FEAT_CLUE_1) return "04 // 3500VOLTS D'ENJAILEMENT : Premières lettres détectées (L***** & K*********).";
-          return "04 // 3500VOLTS D'ENJAILEMENT : Haute tension. Deux invités dans l'ombre.";
+          if (forceUnlockAll || previewFinalMode || now >= FEAT_REVEAL) return "05 // 3500VOLTS D'ENJAILEMENT : LOWEEN & KELIANETLF.";
+          if (now >= FEAT_CLUE_2) return "05 // 3500VOLTS D'ENJAILEMENT : Décryptage partiel... Révélation le 16/12 à 19h.";
+          if (now >= FEAT_CLUE_1) return "05 // 3500VOLTS D'ENJAILEMENT : Premières lettres détectées (L***** & K*********).";
+          return "05 // 3500VOLTS D'ENJAILEMENT : Haute tension. Deux invités dans l'ombre.";
         },
-        preview: "extraits/04-3500volts.mp3"
-      },
-      {
-        id: "t5",
-        unlockAt: "2026-12-13T19:00:00",
-        lockedLabel: "[ PISTE 05 // DÉBLOCAGE 13/12 - 19H ]",
-        getTitle: () => "SEXY",
-        info: "05 // SEXY : Fréquence nocturne.",
-        preview: "extraits/05-sexy.mp3"
+        preview: "extraits/05-3500volts.mp3"
       },
       {
         id: "t6",
@@ -642,21 +730,9 @@
         mode: ""
       },
       {
-        from: "2026-12-03T19:00:00",
-        tag: "03 DÉC // BROUILLAGE",
-        msg: "Ils ne sont pas prêts pour le treillis. Les dossiers s'ouvriront un par un au fil des jours.",
-        mode: ""
-      },
-      {
-        from: "2026-12-04T19:00:00",
-        tag: "04 DÉC // FRÉQUENCE RADIO",
-        msg: "Active le son (PLAY ► en haut à droite) pour entrer dans l'ambiance sombre du projet.",
-        mode: ""
-      },
-      {
-        from: "2026-12-05T19:00:00",
-        tag: "05 DÉC // VEILLE DU LANCEMENT",
-        msg: "Dernières heures avant l'ouverture du compteur officiel à minuit. Demain, le chrono tourne jusqu'au 18 décembre.",
+        from: "2026-12-04T00:00:00",
+        tag: "04 DÉC // TRANSMISSION",
+        msg: "Le signal se précise. Prépare la pré-sauvegarde et teste tes connaissances sur l'univers de 77melowrld!.",
         mode: ""
       },
       {
@@ -667,55 +743,43 @@
       },
       {
         from: "2026-12-07T19:00:00",
-        tag: "07 DÉC // DOSSIER 01 : WARLORD",
-        msg: "Première piste dévoilée sur la tracklist : WARLORD. L'assaut commence.",
+        tag: "07 DÉC // DOSSIER WARLORD",
+        msg: "WARLORD s'ouvre sur la tracklist. L'assaut commence.",
         mode: ""
       },
       {
         from: "2026-12-08T19:00:00",
-        tag: "08 DÉC // DOSSIER 02 : KAARIS2016",
+        tag: "08 DÉC // DOSSIER KAARIS2016",
         msg: "KAARIS2016 apparaît sur le terminal. Impact lourd et énergie brute.",
         mode: "shake-bass"
       },
       {
         from: "2026-12-09T19:00:00",
-        tag: "09 DÉC // DOSSIER 03 : TDN",
-        msg: "Trois lettres : T - D - N. Le code est verrouillé. Sauras-tu trouver ce que cachent ces initiales ?",
+        tag: "09 DÉC // DOSSIER TDN",
+        msg: "Trois lettres : T - D - N. Le code est verrouillé.",
         mode: ""
       },
       {
         from: "2026-12-10T19:00:00",
-        tag: "10 DÉC // DOSSIER 04 : 3500 VOLTS",
-        msg: "Surtension sur le réseau : 3500VOLTS D'ENJAILEMENT. Deux alliés accompagnent 77melowrld! sur ce titre...",
+        tag: "10 DÉC // 3500 VOLTS",
+        msg: "Surtension sur le réseau : 3500VOLTS D'ENJAILEMENT. Deux alliés accompagnent 77melowrld!...",
         mode: "mode-voltage"
       },
       {
         from: "2026-12-11T19:00:00",
         tag: "11 DÉC // INDICE FEATURINGS (1/2)",
-        msg: "Première brèche dans le système : les initiales des deux invités apparaissent sur la tracklist (L***** & K*********).",
-        mode: ""
-      },
-      {
-        from: "2026-12-12T19:00:00",
-        tag: "12 DÉC // IDENTITÉ TREILLIS",
-        msg: "SEVENFAM, camouflage militaire, étoiles alignées. L'esthétique du Commando Invisible prend le contrôle.",
-        mode: ""
-      },
-      {
-        from: "2026-12-13T19:00:00",
-        tag: "13 DÉC // DOSSIER 05 : SEXY",
-        msg: "SEXY s'ajoute à la tracklist. Baisse de luminosité, montée de tension.",
+        msg: "Première brèche : les initiales des deux invités apparaissent (L***** & K*********).",
         mode: ""
       },
       {
         from: "2026-12-14T19:00:00",
         tag: "14 DÉC // INDICE FEATURINGS (2/2)",
-        msg: "Nouveau décryptage : L*W**N & K*L****T*F. Plus que 48h avant la révélation officielle des noms.",
+        msg: "Nouveau décryptage : L*W**N & K*L****T*F. Révélation officielle le 16/12 à 19h.",
         mode: ""
       },
       {
         from: "2026-12-15T19:00:00",
-        tag: "15 DÉC // DOSSIER 06 & 07",
+        tag: "15 DÉC // JOGABONITO & VIE D'ARTISTE",
         msg: "JOGABONITO et VIE D'ARTISTE sont révélés. Les caméras tournent en continu.",
         mode: "mode-rec"
       },
@@ -727,14 +791,14 @@
       },
       {
         from: "2026-12-17T19:00:00",
-        tag: "17 DÉC // DOSSIER 08 : OUTRO (ÇA DJA)",
+        tag: "17 DÉC // OUTRO (ÇA DJA)",
         msg: "Dernière piste dévoilée : OUTRO (ÇA DJA). Demain à 23h59, l'attente prend fin.",
         mode: ""
       },
       {
         from: "2026-12-18T00:00:00",
         tag: "18 DÉC // ALERTE COUP D'ÉTAT",
-        msg: "JOUR J. Le terminal passe en alerte rouge. Rendez-vous à 23h59 pour le basculement.",
+        msg: "JOUR J. Le terminal passe en alerte rouge. Rendez-vous à 23h59.",
         mode: "mode-alert shake-bass"
       },
       {
@@ -756,6 +820,7 @@
     const riddleInput = document.getElementById("riddle-input");
     const riddleFeedback = document.getElementById("riddle-feedback");
     const soundToggle = document.getElementById("sound-toggle");
+    const previewFinalBtn = document.getElementById("preview-final-btn");
 
     let currentTrack = 0;
     let previouslyUnlockedIds = new Set();
@@ -763,6 +828,10 @@
     let audioCtx = null;
     let droneNodes = [];
     let currentPreviewAudio = null;
+
+    function isFinalReached(now) {
+      return previewFinalMode || now > END_CHRONO;
+    }
 
     function startSinisterMusic() {
       if (soundPlaying) return;
@@ -846,6 +915,13 @@
       }
     });
 
+    previewFinalBtn.addEventListener("click", () => {
+      previewFinalMode = !previewFinalMode;
+      previewFinalBtn.classList.toggle("active", previewFinalMode);
+      previewFinalBtn.textContent = previewFinalMode ? "QUITTER APERÇU" : "APERÇU FINAL";
+      updateState();
+    });
+
     function playClickTick(freq = 560) {
       if (!soundPlaying || !audioCtx) return;
       try {
@@ -863,9 +939,10 @@
 
     function renderTracklist(now) {
       const fragment = document.createDocumentFragment();
+      const finalActive = isFinalReached(now);
 
       TRACKS_DATA.forEach((track, idx) => {
-        const isUnlocked = forceUnlockAll || now >= new Date(track.unlockAt).getTime();
+        const isUnlocked = forceUnlockAll || finalActive || now >= new Date(track.unlockAt).getTime();
 
         const li = document.createElement("li");
         if (isUnlocked) {
@@ -910,7 +987,7 @@
     document.getElementById("btn-action").addEventListener("click", () => {
       const now = Date.now();
       const track = TRACKS_DATA[currentTrack];
-      const isUnlocked = forceUnlockAll || now >= new Date(track.unlockAt).getTime();
+      const isUnlocked = forceUnlockAll || isFinalReached(now) || now >= new Date(track.unlockAt).getTime();
 
       if (!isUnlocked || !track.preview) {
         playClickTick(320);
@@ -952,11 +1029,14 @@
 
       if (val === "COUPDETAT77") {
         forceUnlockAll = true;
-        riddleFeedback.textContent = "ACCÈS TOTAL DÉVERROUILLÉ : TOUTE LA TRACKLIST ET LES FEATS SONT VISIBLES.";
+        previewFinalMode = true;
+        previewFinalBtn.classList.add("active");
+        previewFinalBtn.textContent = "QUITTER APERÇU";
+        riddleFeedback.textContent = "ACCÈS TOTAL DÉVERROUILLÉ : MODE FINAL & COVER DE FOND ACTIVÉS.";
         updateState();
       } else if (val === "LOWEEN" || val === "KELIANETLF") {
         riddleFeedback.textContent = `SIGNAL RECONNU : ${val} FAIT PARTIE DE L'OPÉRATION.`;
-      } else if (val === "SEVENFAM" || val === "TREILLIS" || val === "77MELOWRLD") {
+      } else if (val === "SEVENFAM" || val === "TREILLIS" || val === "77MELOWRLD" || val === "MELOBØSS" || val === "MELOBOSS") {
         riddleFeedback.textContent = "ACCÈS COMMANDO INVISIBLE VALIDÉ. RENDEZ-VOUS LE 18/12.";
       } else if (val === "TDN") {
         riddleFeedback.textContent = "DOSSIER TDN : INDICE ENREGISTRÉ. SUITE À LA SORTIE.";
@@ -978,6 +1058,9 @@
 
     function updateState() {
       const now = Date.now();
+      const finalActive = isFinalReached(now);
+
+      document.body.classList.toggle("final-state", finalActive);
 
       let activeStep = SCHEDULE[0];
       for (const step of SCHEDULE) {
@@ -986,14 +1069,24 @@
         }
       }
 
-      dailyTag.textContent = activeStep.tag;
-      dailyMsg.textContent = activeStep.msg;
-      terminal.className = "terminal" + (activeStep.mode ? " " + activeStep.mode : "");
-      topCode.textContent = activeStep.mode.includes("mode-rec") ? "REC ● // 77MELOWRLD!" : "SIGNAL // 77MELOWRLD!";
+      if (finalActive) {
+        dailyTag.textContent = "OPÉRATION RÉUSSIE // MODE FINAL";
+        dailyMsg.textContent = "77MELOWRLD! — EN ATTENDANT COUP D'ÉTAT : DÉCOMPTE TERMINÉ, COVER MILITAIRE ACTIVE.";
+        terminal.className = "terminal";
+        topCode.textContent = "SIGNAL ACTIF // 77MELOWRLD!";
+      } else {
+        dailyTag.textContent = activeStep.tag;
+        dailyMsg.textContent = activeStep.msg;
+        terminal.className = "terminal" + (activeStep.mode ? " " + activeStep.mode : "");
+        topCode.textContent = activeStep.mode.includes("mode-rec") ? "REC ● // 77MELOWRLD!" : "SIGNAL // 77MELOWRLD!";
+      }
 
       renderTracklist(now);
 
-      if (now < START_CHRONO) {
+      if (finalActive) {
+        chronoStatus.textContent = "COUP D'ÉTAT EN LIGNE — 77MELOWRLD!";
+        chronoDigits.textContent = "00J : 00H : 00M : 00S";
+      } else if (now < START_CHRONO) {
         chronoStatus.textContent = "DÉMARRAGE DU COMPTE À REBOURS LE 06/12 À 00H00";
         chronoDigits.textContent = formatTime(START_CHRONO - now);
       } else if (now <= END_CHRONO) {
@@ -1007,21 +1100,47 @@
       }
     }
 
+    // PRÉ-SAUVEGARDE (LIEN DISTROKID INTÉGRÉ DANS LA DA)
+    const PRESAVE_URL = "https://distrokid.com/hyperfollow/77melowrld/sevenfam--en-attendant-coup-detat-3";
+    const presaveLink = document.getElementById("presave-link");
+    const presaveCopyBtn = document.getElementById("presave-copy-btn");
+    const presaveFeedback = document.getElementById("presave-feedback");
+
+    if (presaveLink) {
+      presaveLink.href = PRESAVE_URL;
+    }
+
+    if (presaveCopyBtn) {
+      presaveCopyBtn.addEventListener("click", () => {
+        playClickTick(640);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(PRESAVE_URL).then(() => {
+            presaveFeedback.textContent = "LIEN COPIÉ DANS LE PRESSE-PAPIERS.";
+          }).catch(() => {
+            presaveFeedback.textContent = PRESAVE_URL;
+          });
+        } else {
+          presaveFeedback.textContent = PRESAVE_URL;
+        }
+      });
+    }
+
     // QUIZ ALÉATOIRE (50 QUESTIONS)
     const QUESTIONS_77MELOWRLD = [
       { q: "Quel est l'A.K.A. officiel associé à 77melowrld! ?", opts: ["Commando Invisible", "Fantôme Nocturne", "Shadow 99", "Soldat Zéro"], ans: 0 },
       { q: "Quel surnom est également lié à 77melowrld! ?", opts: ["Melo boss", "King Drill", "Melo flow", "Boss 77"], ans: 0 },
       { q: "À quel collectif musical appartient 77melowrld! ?", opts: ["La SECTE", "Le Cercle", "La Brigade", "La Zone"], ans: 0 },
       { q: "Quel est le titre du projet avec le compte à rebours jusqu'au 18 décembre 2026 ?", opts: ["En attendant Coup d'État", "Dernier Assaut", "Coup d'État Vol. 1", "Avant l'Aube"], ans: 0 },
-      { q: "Quelle est la piste n°1 prévue dans la tracklist d'En attendant Coup d'État ?", opts: ["WARLORD", "TDN", "SEXY", "OUTRO (ÇA DJA)"], ans: 0 },
+      { q: "Quelle piste figure en tête de la tracklist sur le visuel SEVENFAM ?", opts: ["MELOBØSS", "WARLORD", "TDN", "JOGABONITO"], ans: 0 },
+      { q: "Quelle piste apparaît après MELOBØSS dans la tracklist ?", opts: ["WARLORD", "KAARIS2016", "VIE D'ARTISTE", "OUTRO (ÇA DJA)"], ans: 0 },
       { q: "Quelle piste fait référence à une année et un rappeur précis dans la tracklist ?", opts: ["KAARIS2016", "BOBA2015", "KAARIS2018", "MAITRE2016"], ans: 0 },
       { q: "Quelle piste de la tracklist est composée de trois lettres mystérieuses ?", opts: ["TDN", "KLM", "ZAP", "NXT"], ans: 0 },
-      { q: "Quel est le titre complet de la piste 04 sur la tension électrique ?", opts: ["3500VOLTS D'ENJAILEMENT", "10000VOLTS NOIR", "3500VOLTS DU TREILLIS", "VOLTAGE 77"], ans: 0 },
+      { q: "Quel est le titre complet de la piste sur la tension électrique ?", opts: ["3500VOLTS D'ENJAILEMENT", "10000VOLTS NOIR", "3500VOLTS DU TREILLIS", "VOLTAGE 77"], ans: 0 },
       { q: "Quels artistes de La SECTE apparaissent en featuring sur 3500VOLTS D'ENJAILEMENT ?", opts: ["Loween et Kelianetlf", "Yvan et Morel", "Phares et Kilyane", "Patrick et Loween"], ans: 0 },
       { q: "Quelle piste de la tracklist évoque le football et le beau jeu ?", opts: ["JOGABONITO", "CAPOEIRA", "FREESTYLE 77", "PANENKA"], ans: 0 },
       { q: "Quelle piste de la tracklist aborde le quotidien derrière le micro ?", opts: ["VIE D'ARTISTE", "VIE DE RUE", "NUIT BLANCHE", "DERNIER ROUND"], ans: 0 },
       { q: "Quel est le titre de la piste de clôture (piste 08) ?", opts: ["OUTRO (ÇA DJA)", "FIN DE MISSION", "COUP D'ÉTAT", "SILENCE RADIO"], ans: 0 },
-      { q: "Quel single de 77melowrld! a dépassé les 10 000 streams ?", opts: ["Gâter", "Warlord", "Sexy", "Jogabonito"], ans: 0 },
+      { q: "Quel single de 77melowrld! a dépassé les 10 000 streams ?", opts: ["Gâter", "Warlord", "Melobøss", "Jogabonito"], ans: 0 },
       { q: "Parmi ces titres, lequel fait partie du catalogue de 77melowrld! ?", opts: ["LEGENDAIRE", "IMPOSSIBLE", "SURVIVANT", "ÉCLIPSE"], ans: 0 },
       { q: "Parmi ces titres, lequel fait également partie du catalogue de 77melowrld! ?", opts: ["3 POINTS", "5 ÉTOILES", "9 VIES", "100 CARTES"], ans: 0 },
       { q: "À quelle heure tombent généralement les révélations de pistes dans le calendrier ?", opts: ["19h00", "12h00", "06h00", "22h30"], ans: 0 },
@@ -1035,16 +1154,15 @@
       { q: "Qui gère la coordination, la promotion et la distribution de La SECTE et de 77melowrld! ?", opts: ["Josias Kouakou", "Un manager externe", "Un algorithme", "Un label parisien"], ans: 0 },
       { q: "Dans quelle ville d'Abidjan l'univers de 77melowrld! et La SECTE est très présent ?", opts: ["Yopougon", "Plateau", "Cocody", "Marcory"], ans: 0 },
       { q: "Quel est l'esprit général de la musique de 77melowrld! ?", opts: ["Rap underground sombre et percutant", "Variété acoustique", "Jazz instrumental", "Pop tropicale"], ans: 0 },
-      { q: "Quel mot revient dans le titre de la piste 04 après 3500VOLTS ?", opts: ["D'ENJAILEMENT", "D'ADRÉNALINE", "DE FURIE", "DE PUISSANCE"], ans: 0 },
-      { q: "Quelle mention accompagne le titre de la piste 08 ?", opts: ["(ÇA DJA)", "(FIN)", "(LIVE)", "(REMIX)"], ans: 0 },
-      { q: "Quel jour est prévue l'ouverture de la piste 01 WARLORD à 19h ?", opts: ["7 décembre", "6 décembre", "9 décembre", "12 décembre"], ans: 0 },
-      { q: "Quel jour est prévue l'ouverture de la piste 02 KAARIS2016 à 19h ?", opts: ["8 décembre", "7 décembre", "11 décembre", "14 décembre"], ans: 0 },
-      { q: "Quel jour est prévue l'ouverture de la piste 03 TDN à 19h ?", opts: ["9 décembre", "8 décembre", "10 décembre", "13 décembre"], ans: 0 },
-      { q: "Quel jour est prévue l'ouverture de la piste 04 3500VOLTS D'ENJAILEMENT à 19h ?", opts: ["10 décembre", "9 décembre", "12 décembre", "15 décembre"], ans: 0 },
-      { q: "Quel jour est prévue l'ouverture de la piste 05 SEXY à 19h ?", opts: ["13 décembre", "11 décembre", "14 décembre", "16 décembre"], ans: 0 },
-      { q: "Quelles pistes sont programmées pour s'ouvrir le 15 décembre à 19h ?", opts: ["JOGABONITO et VIE D'ARTISTE", "WARLORD et TDN", "SEXY et OUTRO (ÇA DJA)", "KAARIS2016 et SEXY"], ans: 0 },
+      { q: "Quel mot revient dans le titre de la piste sur la tension après 3500VOLTS ?", opts: ["D'ENJAILEMENT", "D'ADRÉNALINE", "DE FURIE", "DE PUISSANCE"], ans: 0 },
+      { q: "Quelle mention accompagne le titre de la piste de clôture ?", opts: ["(ÇA DJA)", "(FIN)", "(LIVE)", "(REMIX)"], ans: 0 },
+      { q: "Quel jour est prévue l'ouverture de WARLORD à 19h ?", opts: ["7 décembre", "6 décembre", "9 décembre", "12 décembre"], ans: 0 },
+      { q: "Quel jour est prévue l'ouverture de KAARIS2016 à 19h ?", opts: ["8 décembre", "7 décembre", "11 décembre", "14 décembre"], ans: 0 },
+      { q: "Quel jour est prévue l'ouverture de TDN à 19h ?", opts: ["9 décembre", "8 décembre", "10 décembre", "13 décembre"], ans: 0 },
+      { q: "Quel jour est prévue l'ouverture de 3500VOLTS D'ENJAILEMENT à 19h ?", opts: ["10 décembre", "9 décembre", "12 décembre", "15 décembre"], ans: 0 },
+      { q: "Quelles pistes sont programmées pour s'ouvrir le 15 décembre à 19h ?", opts: ["JOGABONITO et VIE D'ARTISTE", "WARLORD et TDN", "MELOBØSS et OUTRO (ÇA DJA)", "KAARIS2016 et JOGABONITO"], ans: 0 },
       { q: "Quel jour sont révélés officiellement les featurings sur 3500VOLTS D'ENJAILEMENT ?", opts: ["16 décembre", "10 décembre", "12 décembre", "18 décembre"], ans: 0 },
-      { q: "Quel jour est prévue l'ouverture de la piste 08 OUTRO (ÇA DJA) à 19h ?", opts: ["17 décembre", "15 décembre", "16 décembre", "18 décembre"], ans: 0 },
+      { q: "Quel jour est prévue l'ouverture de OUTRO (ÇA DJA) à 19h ?", opts: ["17 décembre", "15 décembre", "16 décembre", "18 décembre"], ans: 0 },
       { q: "Quel événement s'est déroulé en juillet 2026 à Yopougon pour 77melowrld! ?", opts: ["Un live showcase au Stat Bar VIP", "Un concert au stade", "Un festival à Paris", "Une battle radio"], ans: 0 },
       { q: "Quelle tension électrique est mise en avant dans le thème surtension du site ?", opts: ["3500 VOLTS", "220 VOLTS", "1000 VOLTS", "5000 VOLTS"], ans: 0 },
       { q: "Quel est le nom de la communauté liée à l'univers du projet ?", opts: ["Sevenfam / Seven Fam's", "Secte Club", "Warlord Gang", "Volt Squad"], ans: 0 },
@@ -1167,29 +1285,6 @@
       }
     });
 
-    // PRÉ-SAUVEGARDE (à remplir dès que tu as le lien)
-    const PRESAVE_URL = "";
-
-    const presaveLink = document.getElementById("presave-link");
-    const presaveStatus = document.getElementById("presave-status");
-    const presaveDesc = document.getElementById("presave-desc");
-
-    function updatePresaveButton() {
-      if (PRESAVE_URL && PRESAVE_URL.trim() !== "") {
-        presaveLink.href = PRESAVE_URL.trim();
-        presaveLink.style.opacity = "1";
-        presaveLink.style.pointerEvents = "auto";
-        presaveStatus.textContent = "ACTIF";
-        presaveDesc.textContent = "Le lien de pré-sauvegarde est disponible. Clique ci-dessous pour enregistrer le projet.";
-      } else {
-        presaveLink.href = "#";
-        presaveLink.style.opacity = "0.65";
-        presaveLink.style.pointerEvents = "none";
-        presaveStatus.textContent = "EN ATTENTE";
-      }
-    }
-
-    updatePresaveButton();
     updateState();
     setInterval(updateState, 1000);
   </script>
